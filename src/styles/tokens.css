@@ -1,0 +1,161 @@
+/* Generated from src/tokens/tokens.json by scripts/build-tokens.mjs. Do not edit. */
+:root {
+  color-scheme: dark;
+  --bg: #0a0a0a;
+  --surface: #141413;
+  --hairline: #2a2a28;
+  --text: #f2f1ed;
+  --text-muted: #a3a29c;
+  --accent: #7bd88f;
+  --accent-tint: rgba(123, 216, 143, 0.12);
+  --selection: rgba(123, 216, 143, 0.32);
+  --btn-bg: #f2f1ed;
+  --btn-bg-hover: #ffffff;
+  --btn-text: #0a0a0a;
+  --project-design-system: #d1e4d4;
+  --project-design-system-ink: #0a0a0a;
+  --project-checkout: #f0d7d3;
+  --project-checkout-ink: #0a0a0a;
+  --project-sales-room: #d0e0f1;
+  --project-sales-room-ink: #0a0a0a;
+  --project-fourth: #e4ddd1;
+  --project-fourth-ink: #0a0a0a;
+  --paper: #ffffff;
+
+  --font-sans: "Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --display-family: var(--font-sans);
+  --display-size: clamp(40px, 28.11px + 3.048vw, 72px);
+  --display-line-height: 1.0556;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --h2-family: var(--font-sans);
+  --h2-size: 40px;
+  --h2-line-height: 44px;
+  --h2-weight: 500;
+  --h2-tracking: -0.02em;
+  --h3-family: var(--font-sans);
+  --h3-size: 24px;
+  --h3-line-height: 32px;
+  --h3-weight: 500;
+  --h3-tracking: -0.01em;
+  --body-family: var(--font-sans);
+  --body-size: 17px;
+  --body-line-height: 26px;
+  --body-weight: 400;
+  --body-tracking: 0em;
+  --body-sm-family: var(--font-sans);
+  --body-sm-size: 15px;
+  --body-sm-line-height: 24px;
+  --body-sm-weight: 400;
+  --body-sm-tracking: 0em;
+  --caption-family: var(--font-sans);
+  --caption-size: 14px;
+  --caption-line-height: 20px;
+  --caption-weight: 400;
+  --caption-tracking: 0em;
+  --label-family: var(--font-mono);
+  --label-size: 12px;
+  --label-line-height: 16px;
+  --label-weight: 400;
+  --label-tracking: 0.08em;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-media: 10px;
+  --radius-lg: 16px;
+  --radius-full: 999px;
+  --stroke-hairline: 1px;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --shadow-media: 0 1px 2px rgba(10, 10, 10, 0.08), 0 28px 48px -24px rgba(10, 10, 10, 0.45);
+  --container-max: 1280px;
+  --columns: 12;
+  --gutter: 24px;
+  --page-margin: 64px;
+  --section-space: 128px;
+  --bar-height: 64px;
+  --control-height: 44px;
+  --measure: 62ch;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-hover: 150ms;
+  --dur-preview: 200ms;
+  --dur-state: 250ms;
+  --dur-reveal: 400ms;
+  --dur-page: 600ms;
+  --dur-press: 120ms;
+  --ease-move: cubic-bezier(0.32, 0.72, 0, 1);
+  --dur-close: 480ms;
+  --press-button: 0.97;
+  --press-card: 0.99;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="dark"]) {
+    color-scheme: light;
+    --bg: #f6f5f2;
+    --surface: #eceae5;
+    --hairline: #d9d8d3;
+    --text: #0a0a0a;
+    --text-muted: #5e5d58;
+    --accent: #1f6b3a;
+    --accent-tint: rgba(31, 107, 58, 0.08);
+    --selection: rgba(31, 107, 58, 0.20);
+    --btn-bg: #0a0a0a;
+    --btn-bg-hover: #2a2a28;
+    --btn-text: #f6f5f2;
+    --project-design-system: #d1e4d4;
+    --project-design-system-ink: #0a0a0a;
+    --project-checkout: #f0d7d3;
+    --project-checkout-ink: #0a0a0a;
+    --project-sales-room: #d0e0f1;
+    --project-sales-room-ink: #0a0a0a;
+    --project-fourth: #e4ddd1;
+    --project-fourth-ink: #0a0a0a;
+    --paper: #ffffff;
+  }
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f6f5f2;
+  --surface: #eceae5;
+  --hairline: #d9d8d3;
+  --text: #0a0a0a;
+  --text-muted: #5e5d58;
+  --accent: #1f6b3a;
+  --accent-tint: rgba(31, 107, 58, 0.08);
+  --selection: rgba(31, 107, 58, 0.20);
+  --btn-bg: #0a0a0a;
+  --btn-bg-hover: #2a2a28;
+  --btn-text: #f6f5f2;
+  --project-design-system: #d1e4d4;
+  --project-design-system-ink: #0a0a0a;
+  --project-checkout: #f0d7d3;
+  --project-checkout-ink: #0a0a0a;
+  --project-sales-room: #d0e0f1;
+  --project-sales-room-ink: #0a0a0a;
+  --project-fourth: #e4ddd1;
+  --project-fourth-ink: #0a0a0a;
+  --paper: #ffffff;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --columns: 4;
+    --gutter: 16px;
+    --page-margin: 16px;
+    --section-space: 72px;
+    --bar-height: 56px;
+  }
+}

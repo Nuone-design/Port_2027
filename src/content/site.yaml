@@ -1,0 +1,18 @@
+# Links and labels used across the site. Edit words here; layout code reads them.
+name: Nuwan Withanage
+role: Staff product designer, B2B platforms
+
+nav:
+  - label: Projects
+    href: "#projects"
+  - label: About
+    href: /about
+  - label: Contact
+    href: "#contact"
+
+# TODO: fill these in before launch. Empty values show a visible TODO on the site.
+email: ""
+linkedin: ""
+resume: ""
+
+footer: Set in Geist · Built with Astro
