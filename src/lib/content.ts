@@ -9,9 +9,11 @@ export interface Site {
   email: string;
   linkedin: string;
   resume: string;
-  footer: string;
+  substack: string;
+  city: string;
+  timezone: string;
 }
-export interface Home { heroLine: string; proofLine: string }
+export interface Home { heroLine: string; proofLine: string; outsideLine: string }
 
 export const site = parse(siteRaw) as Site;
 export const home = parse(homeRaw) as Home;

@@ -1,6 +1,6 @@
 # Links and labels used across the site. Edit words here; layout code reads them.
 name: Nuwan Withanage
-role: Staff product designer, B2B platforms
+role: Staff product designer
 
 nav:
   - label: Projects
@@ -10,9 +10,11 @@ nav:
   - label: Contact
     href: "#contact"
 
-# TODO: fill these in before launch. Empty values show a visible TODO on the site.
-email: ""
-linkedin: ""
-resume: ""
+# Ways to reach out. Empty values show a visible TODO on the site.
+email: nuone.withanage@gmail.com
+linkedin: https://www.linkedin.com/in/nuwanwith/
+resume: https://drive.google.com/file/d/1iX6Q3J7STLhT56YtFAdMCxtxbCsvWHdd/view?usp=sharing
+city: Berlin
+timezone: Europe/Berlin
 
-footer: Set in Geist · Built with Astro
+substack: https://thenuwan.substack.com/
