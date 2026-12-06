@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import tokens from '../tokens/tokens.json';
+
+const styles = tokens.type.groups.flatMap((g) => g.styles.map((s) => ({ ...s, family: g.family })));
+const sampleFor: Record<string, string> = {
+  display: 'Systems that ship',
+  h2: 'Business case first',
+  h3: 'Decisions under pressure',
+  body: 'Plain sentences. Short. Specific. A decision, a number or an outcome comes before any adjective.',
+  'body-sm': 'I design B2B platforms, and the systems that let product and engineering design well without me.',
+  caption: 'Lead product designer, enterprise deals',
+  label: 'Selected work / 0003',
+};
+const cls: Record<string, string> = { display: 't-display', h2: 't-h2', h3: 't-h3', body: 't-body', 'body-sm': 't-body-sm', caption: 't-caption', label: 't-label' };
+---
+<Base title="Specimen" noindex>
+  <main class="wrap specimen">
+    <header class="head">
+      <p class="t-label muted">Build step 1 · tokens, base styles, type</p>
+      <h1 class="t-h2">Specimen</h1>
+      <p class="t-body muted measure">Every text style and colour on the site comes from this page. Switch your system theme to check light.</p>
+    </header>
+
+    <section aria-labelledby="type-h">
+      <h2 class="t-label muted sec" id="type-h">Type</h2>
+      <ul class="rows">
+        {styles.map((s) => (
+          <li class="row">
+            <div class="meta">
+              <span class="t-label">{s.name}</span>
+              <span class="t-caption muted">{s.fluidMin ? `${s.fluidMin} to ${s.fontSize}` : s.fontSize} / {s.lineHeight} · {s.fontWeight} · {s.letterSpacing}</span>
+            </div>
+            <p class={cls[s.name]}>{sampleFor[s.name]}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="color-h">
+      <h2 class="t-label muted sec" id="color-h">Colour</h2>
+      <ul class="swatches">
+        {tokens.color.tokens.map((c) => (
+          <li class="swatch">
+            <span class="chip" style={`background: var(--${c.name})`}></span>
+            <span class="t-label">{c.name}</span>
+            <span class="t-caption muted">{c.usage}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="space-h">
+      <h2 class="t-label muted sec" id="space-h">Spacing</h2>
+      <ul class="spaces">
+        {tokens.spacing.tokens.map((s) => (
+          <li class="space">
+            <span class="t-label">{s.name}</span>
+            <span class="bar" style={`width: var(--${s.name})`}></span>
+            <span class="t-caption muted">{s.value}</span>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section aria-labelledby="state-h">
+      <h2 class="t-label muted sec" id="state-h">Links and focus</h2>
+      <p class="t-body measure">An inline <a class="link" href="#state-h">link in Moss</a> sits in running text. Press Tab to see the focus ring.</p>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .specimen { padding-block: var(--space-16) var(--section-space); display: flex; flex-direction: column; gap: var(--space-24); }
+  .head { display: flex; flex-direction: column; gap: var(--space-4); }
+  .sec { margin-bottom: var(--space-8); }
+
+  .rows { border-top: var(--stroke-hairline) solid var(--hairline); }
+  .row {
+    display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--gutter); align-items: baseline;
+    padding-block: var(--space-8); border-bottom: var(--stroke-hairline) solid var(--hairline);
+  }
+  .meta { display: flex; flex-direction: column; gap: var(--space-1); }
+
+  .swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, calc(var(--space-32) + var(--space-24))), 1fr)); gap: var(--space-8) var(--gutter); }
+  .swatch { display: flex; flex-direction: column; gap: var(--space-2); }
+  .chip { display: block; aspect-ratio: 4 / 3; border-radius: var(--radius-md); box-shadow: inset 0 0 0 var(--stroke-hairline) var(--hairline); }
+
+  .spaces { display: flex; flex-direction: column; gap: var(--space-3); }
+  .space { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--gutter); align-items: center; }
+  .space .bar { display: block; height: var(--space-3); background: var(--accent); border-radius: var(--radius-sm); }
+  .space .t-caption { grid-column: 2; }
+
+  @media (max-width: 720px) {
+    .row, .space { grid-template-columns: 1fr; gap: var(--space-3); }
+    .space .t-caption { grid-column: 1; }
+  }
+</style>

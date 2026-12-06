@@ -1,0 +1,1429 @@
+<meta charset="utf-8">
+<title>Nuwan Withanage Portfolio</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Staff product designer for B2B and enterprise products. Case studies on design systems and product discovery.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nuwan Withanage · Staff product designer">
+<meta property="og:description" content="Staff product designer for B2B and enterprise products. Case studies on design systems and product discovery.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%237bd88f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one 12-column grid (4 on phones). Home = intro, work index with a sticky preview, contact.
+   Project and About pages grow out of the element that opened them. Tokens from Portfolio baseline. */
+:root{
+  color-scheme: dark;
+  --bg:#0a0a0a; --surface:#141413; --hairline:#2a2a28; --text:#f2f1ed; --text-muted:#a3a29c;
+  --accent:#7bd88f; --accent-tint:rgba(123,216,143,.12);
+  --btn-bg:#f2f1ed; --btn-bg-hover:#ffffff; --btn-text:#0a0a0a;
+
+  --font-sans:"Geist", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono:"Geist Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --fs-display:clamp(40px, 28px + 3.05vw, 72px); --lh-display:1.0556; --ls-display:-0.03em;
+  --fs-h2:40px; --lh-h2:44px; --ls-h2:-0.02em;
+  --fs-h3:24px; --lh-h3:32px; --ls-h3:-0.01em;
+  --fs-body:17px; --lh-body:26px;
+  --fs-body-sm:15px; --lh-body-sm:24px;
+  --fs-caption:14px; --lh-caption:20px;
+  --fs-label:12px; --lh-label:16px; --ls-label:0.08em;
+
+  --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s6:24px; --s8:32px; --s12:48px; --s16:64px; --s24:96px; --s32:128px;
+  --r-sm:4px; --r-md:6px; --r-media:10px; --r-lg:16px; --r-full:999px;
+  --container:1280px; --gutter:24px; --margin:64px; --section:128px; --bar:64px; --control:44px;
+
+  /* one neutral dark for every card and panel, in both themes: the work brings the colour */
+  --p-ds:#161615;  --p-ds-ink:#f2f1ed;
+  --p-co:#161615;  --p-co-ink:#f2f1ed;
+  --p-dsr:#161615; --p-dsr-ink:#f2f1ed;
+  --p-ai:#161615;  --p-ai-ink:#f2f1ed;
+  --paper:#ffffff;
+  /* theme values captured at the root, for media that sits inside a project colour */
+  --t0:var(--text); --tm0:var(--text-muted); --h0:var(--hairline); --s0:var(--surface);
+  /* text-soft: between text and text-muted, for reading copy (the bio, chapter text); 10.7:1 dark, 9.9:1 light */
+  --text-soft:color-mix(in srgb, var(--text) 78%, var(--bg));
+  --shadow-media:0 1px 2px rgba(10,10,10,.08), 0 28px 48px -24px rgba(10,10,10,.45);
+
+  --ease:cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-hover:150ms; --dur-preview:200ms; --dur-state:250ms; --dur-reveal:400ms; --dur-page:600ms;
+  /* spatial moves (the zoom) use a softer start than the UI ease-out; closing is quicker than opening */
+  --ease-move:cubic-bezier(0.32, 0.72, 0, 1); --dur-close:480ms;
+  /* the theme sweep: slow to start, quick through the middle, soft to land */
+  --ease-sweep:cubic-bezier(0.76, 0, 0.24, 1); --dur-sweep:900ms;
+}
+@media (prefers-color-scheme: light){
+  :root:not([data-theme="dark"]){
+    color-scheme: light;
+    --bg:#f6f5f2; --surface:#eceae5; --hairline:#d9d8d3; --text:#0a0a0a; --text-muted:#5e5d58;
+    --accent:#1f6b3a; --accent-tint:rgba(31,107,58,.08);
+    --btn-bg:#0a0a0a; --btn-bg-hover:#2a2a28; --btn-text:#f6f5f2;
+  }
+}
+:root[data-theme="light"]{
+  color-scheme: light;
+  --bg:#f6f5f2; --surface:#eceae5; --hairline:#d9d8d3; --text:#0a0a0a; --text-muted:#5e5d58;
+  --accent:#1f6b3a; --accent-tint:rgba(31,107,58,.08);
+  --btn-bg:#0a0a0a; --btn-bg-hover:#2a2a28; --btn-text:#f6f5f2;
+}
+@media (max-width: 720px){
+  :root{ --gutter:16px; --margin:16px; --section:72px; --bar:56px; }
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:var(--font-sans); font-size:var(--fs-body); line-height:var(--lh-body); font-weight:400;
+  -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+  font-feature-settings:"ss01" 0;
+  scrollbar-color:var(--hairline) transparent; scrollbar-width:thin;
+}
+::selection{ background:color-mix(in srgb, var(--accent) 32%, transparent); color:var(--text); }
+h1,h2,h3,p,figure,ul,dl,dd{ margin:0; }
+ul{ padding:0; list-style:none; }
+a{ color:inherit; text-decoration:none; }
+button{ font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer; }
+:focus-visible{ outline:2px solid var(--accent); outline-offset:2px; border-radius:var(--r-sm); }
+main[tabindex="-1"]:focus{ outline:none; }
+
+/* ---------- type ---------- */
+.display{ font-size:var(--fs-display); line-height:var(--lh-display); letter-spacing:var(--ls-display); font-weight:500; text-wrap:balance; }
+.h2{ font-size:var(--fs-h2); line-height:var(--lh-h2); letter-spacing:var(--ls-h2); font-weight:500; text-wrap:balance; }
+.h3{ font-size:var(--fs-h3); line-height:var(--lh-h3); letter-spacing:var(--ls-h3); font-weight:500; text-wrap:balance; }
+.body{ font-size:var(--fs-body); line-height:var(--lh-body); }
+.caption{ font-size:var(--fs-caption); line-height:var(--lh-caption); }
+.label{ font-family:var(--font-mono); font-size:var(--fs-label); line-height:var(--lh-label); letter-spacing:var(--ls-label); text-transform:uppercase; font-weight:400; font-variant-numeric:tabular-nums; color:var(--text-muted); }
+.muted{ color:var(--text-muted); }
+.num-accent{ color:var(--accent); }
+
+/* ---------- layout ---------- */
+.wrap{
+  width:100%; max-width:calc(var(--container) + 2 * var(--margin)); margin-inline:auto;
+  padding-left:max(var(--margin), env(safe-area-inset-left, 0px));
+  padding-right:max(var(--margin), env(safe-area-inset-right, 0px));
+}
+.grid{ display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); column-gap:var(--gutter); }
+@media (max-width:720px){ .grid{ grid-template-columns:repeat(4, minmax(0,1fr)); } }
+
+/* ---------- top bar ---------- */
+.bar{ height:var(--bar); display:flex; align-items:center; justify-content:space-between; gap:var(--s6); }
+
+.bar-end{ justify-content:flex-end; }
+/* the top bar stays at hand without taking space: it slides away while you read down, returns the moment you
+   scroll up, and tucks away again after two quiet seconds. There is no strip: over content only the actions get
+   a small frosted pill, and the empty middle lets clicks through to the page */
+.top{ position:sticky; top:0; z-index:40; pointer-events:none; transition:transform 420ms var(--ease); }
+.top .back, .top .theme{ pointer-events:auto; }
+.top .back, .top .theme{ transition:color var(--dur-hover) var(--ease), background-color 240ms var(--ease), box-shadow 240ms var(--ease), transform 120ms var(--ease); }
+.top .back{ padding:6px 12px; margin-left:-12px; }
+/* the project bar's own Back rule comes later in the sheet, so its pill shape and fade are restated here at higher weight */
+.page-bar.top .back{ border-radius:var(--r-full); transition:color var(--dur-hover) var(--ease), background-color 240ms var(--ease), box-shadow 240ms var(--ease), transform 120ms var(--ease); }
+.top.is-floating .back, .top.is-floating .theme{ background:color-mix(in srgb, var(--bg) 72%, transparent);
+  -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); box-shadow:0 0 0 1px color-mix(in srgb, var(--hairline) 80%, transparent); }
+.top.is-floating .back:hover, .top.is-floating .theme:hover{ background:color-mix(in srgb, var(--surface) 92%, transparent); }
+.top.is-hidden{ transform:translateY(-100%); }
+.top.is-hidden:focus-within{ transform:none; }
+@media (prefers-reduced-motion: reduce){ .top{ transition:none; } }
+
+/* theme switch: one round button; its icon morphs between a crescent moon (dark) and a sun (light) */
+.theme{ position:relative; display:grid; place-items:center; width:32px; height:32px; border-radius:var(--r-full); color:var(--text-muted);
+  transition:color var(--dur-hover) var(--ease), background-color var(--dur-hover) var(--ease), transform 120ms var(--ease); }
+.theme::before{ content:""; position:absolute; inset:-6px; }
+.theme:hover{ color:var(--text); background:var(--surface); }
+.theme:active{ transform:scale(.92); }
+.theme svg{ width:20px; height:20px; overflow:visible; transform:rotate(-40deg); transition:transform var(--dur-page) var(--ease-move); }
+.theme .tm-core, .theme .tm-rays line{ transform-box:view-box; transform-origin:50% 50%; }
+.theme .tm-core{ stroke-width:1.6; transition:transform var(--dur-page) var(--ease-move), stroke-width var(--dur-page) var(--ease-move); }
+.theme .tm-bite{ transform:translate(5px, -5px); transition:transform var(--dur-page) var(--ease-move); }
+.theme .tm-rays line{ opacity:0; transform:scale(.4) rotate(-30deg); transition:opacity 200ms var(--ease), transform 300ms var(--ease); }
+/* light: the shadow slides off, the disc shrinks to a core, the whole icon turns, rays grow out one by one */
+:root[data-mode="light"] .theme svg{ transform:rotate(90deg); }
+:root[data-mode="light"] .theme .tm-core{ transform:scale(.5); stroke-width:3.2; }
+:root[data-mode="light"] .theme .tm-bite{ transform:translate(13px, -13px); }
+:root[data-mode="light"] .theme .tm-rays line{ opacity:1; transform:none; transition-delay:calc(160ms + var(--i) * 30ms); }
+
+/* theme change: light rises from the bottom like dawn, dark falls from the top like dusk.
+   The switch is lifted above the wipe so its morph is seen the whole time. */
+@property --wipe{ syntax:'<percentage>'; inherits:false; initial-value:0%; }
+:root[data-vt="theme"] .theme{ view-transition-name:theme-switch; }
+:root[data-vt="theme"]::view-transition-group(theme-switch){ z-index:10; animation:none; }
+:root[data-vt="theme"]::view-transition-old(theme-switch){ animation:none; opacity:0; }
+:root[data-vt="theme"]::view-transition-new(theme-switch){ animation:none; opacity:1; }
+:root[data-vt="theme"]::view-transition-old(root), :root[data-vt="theme"]::view-transition-new(root){ mix-blend-mode:normal; }
+:root[data-vt="theme"]::view-transition-old(root){ animation:none; }
+:root[data-vt="theme"]::view-transition-new(root){ animation:theme-wipe var(--dur-sweep) var(--ease-sweep) both;
+  -webkit-mask-image:linear-gradient(var(--wipe-dir), #000 var(--wipe), transparent calc(var(--wipe) + 24%));
+  mask-image:linear-gradient(var(--wipe-dir), #000 var(--wipe), transparent calc(var(--wipe) + 24%)); }
+:root[data-vt="theme"][data-mode="light"]{ --wipe-dir:to top; }
+:root[data-vt="theme"][data-mode="dark"]{ --wipe-dir:to bottom; }
+@keyframes theme-wipe{ from{ --wipe:-24%; } to{ --wipe:100%; } }
+
+/* ---------- hero ---------- */
+.hero{ padding-top:var(--s12); padding-bottom:var(--s16); }
+.hero-main{ grid-column:1 / span 9; display:flex; flex-direction:column; }
+@media (max-width:720px){ .hero{ padding-top:var(--s12); } .hero-main{ grid-column:1 / -1; } }
+.who{ display:flex; flex-direction:column; }
+.name{ font-weight:500; white-space:normal; }
+.name .w{ display:inline-block; white-space:nowrap; }
+.name .ch{ display:inline-block; }
+.role{ color:var(--text-muted); }
+.role .nw{ white-space:nowrap; }
+.hero-line{ max-width:22ch; }
+.proof{ max-width:60ch; color:var(--text-muted); }
+.avail{ display:flex; flex-wrap:wrap; gap:var(--s2); align-items:center; }
+
+/* claim first: one calm size, as in the reference; only the role is grey */
+:root[data-hero="claim"] .hero-main{ grid-column:1 / -1; max-width:70%; }
+:root[data-hero="claim"] .name, :root[data-hero="claim"] .role, :root[data-hero="claim"] .hero-line, :root[data-hero="claim"] .proof{ font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); letter-spacing:0; font-weight:400; max-width:none; }
+/* the name one step up the scale; the role under it as a quiet mono label, so it reads as a title and not as the first line of the bio */
+:root[data-hero="claim"] .name{ font-size:var(--fs-h3); line-height:var(--lh-h3); letter-spacing:var(--ls-h3); font-weight:500; }
+:root[data-hero="claim"] .role{ margin-top:var(--s2); font-family:var(--font-mono); font-size:var(--fs-label); line-height:var(--lh-label); letter-spacing:var(--ls-label); text-transform:uppercase; color:var(--text-muted); }
+:root[data-hero="claim"] .hero-line{ margin-top:var(--s8); color:var(--text-soft); }
+:root[data-hero="claim"] .proof{ margin-top:var(--s4); color:var(--text-soft); }
+/* the bio spans the intro column, 70% of the page, and avoids leaving a single word on its last line */
+:root[data-hero="claim"] .hero-line, :root[data-hero="claim"] .proof{ text-wrap:pretty; }
+/* name-led (brief): 72px name, claim under it */
+:root[data-hero="name"] .name{ font-size:var(--fs-display); line-height:var(--lh-display); letter-spacing:var(--ls-display); }
+:root[data-hero="name"] .role{ margin-top:var(--s4); font-size:var(--fs-body); line-height:var(--lh-body); }
+:root[data-hero="name"] .hero-line{ margin-top:var(--s12); font-size:var(--fs-h3); line-height:var(--lh-h3); letter-spacing:var(--ls-h3); font-weight:500; text-wrap:balance; max-width:36ch; }
+:root[data-hero="name"] .proof{ margin-top:var(--s4); }
+@media (max-width:720px){ :root[data-hero="claim"] .hero-main{ grid-column:1 / -1; max-width:none; } }
+
+
+/* name intro: letters converge on their place */
+.intro .ch{ animation:settle 1100ms var(--ease) both; animation-delay:calc(120ms + var(--i) * 28ms); }
+@keyframes settle{ from{ opacity:0; transform:translate(calc(var(--dx) * 1em), .28em); } }
+.intro-skip .ch{ animation:none; }
+.reveal{ animation:rise var(--dur-reveal) var(--ease) both; animation-delay:calc(var(--d, 0) * 80ms + 160ms); }
+@keyframes rise{ from{ opacity:0; transform:translateY(12px); } }
+
+/* ---------- links ---------- */
+.link{ color:var(--accent); text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px; text-decoration-color:color-mix(in srgb, var(--accent) 45%, transparent); transition:text-decoration-color var(--dur-hover) var(--ease); }
+.link:hover{ text-decoration-color:currentColor; }
+.link:active{ opacity:.75; }
+.link:focus-visible{ outline-offset:3px; }
+/* a link inside quiet copy: same colour as the words around it, marked only by a soft underline */
+.link-quiet{ color:inherit; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px;
+  text-decoration-color:color-mix(in srgb, currentColor 40%, transparent); transition:text-decoration-color var(--dur-hover) var(--ease); }
+.link-quiet:hover{ text-decoration-color:currentColor; }
+.link-quiet:focus-visible{ outline-offset:3px; }
+/* portraits (About page) */
+.portrait{ aspect-ratio:4 / 5; }
+.portrait .ph{ position:absolute; inset:0; display:grid; place-items:center; }
+.portrait .ph svg{ width:42%; height:auto; }
+.arrow-link{ display:inline-flex; align-items:center; gap:var(--s2); min-height:var(--control); color:var(--text); font-weight:500; }
+.arrow-link .arr{ color:var(--text-muted); transition:transform var(--dur-hover) var(--ease), color var(--dur-hover) var(--ease); }
+.arrow-link:hover .arr{ transform:translateX(4px); color:var(--accent); }
+.arrow-link:active{ transform:translateY(1px); }
+.is-disabled{ opacity:.45; pointer-events:none; cursor:not-allowed; }
+.todo{ display:inline-flex; align-items:center; height:20px; padding:0 6px; border:1px dashed color-mix(in srgb, var(--text-muted) 70%, transparent); border-radius:var(--r-sm); font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); text-transform:uppercase; color:var(--text-muted); vertical-align:middle; white-space:nowrap; }
+.draft{ border-style:solid; border-color:var(--hairline); }
+
+/* ---------- sections ---------- */
+.sec{ padding-bottom:var(--s16); }
+.sec-head{ display:flex; justify-content:space-between; align-items:baseline; gap:var(--s4); padding-top:var(--s4); margin-bottom:var(--s8); }
+@media (max-width:720px){ .sec, .hero{ padding-bottom:var(--s12); } }
+/* the work grid gets more air than the text sections around it, so the bio and the contact read apart from the cards */
+.hero, #projects{ padding-bottom:var(--s24); }
+@media (max-width:720px){ .hero, #projects{ padding-bottom:var(--s16); } }
+/* the home page on the case-study grid: the words and the footer in the 600 reading column, the work at the 960 wide
+   measure, both centred on the page */
+#view-home .hero .grid, #view-home #contact .grid{ display:block; }
+#view-home .hero-main, #view-home .contact-main, #view-home .sec-head, #view-home .foot{ max-width:600px; margin-inline:auto; }
+#view-home .cards{ max-width:960px; margin-inline:auto; }
+.sec-head .label{ display:inline-flex; align-items:center; gap:var(--s2); }
+.sec-head .label .dot{ width:6px; height:6px; border-radius:var(--r-full); background:var(--accent); flex-shrink:0; }
+/* a project still in the making: an empty frame that simply says so, in heading type, muted.
+   It holds still, since there is nothing in it to drift */
+.soon{ display:grid; place-items:center; height:100%; }
+.soon-text{ font-size:var(--fs-h2); line-height:var(--lh-h2); letter-spacing:var(--ls-h2); font-weight:500; color:var(--text-muted); }
+@container card (max-width:399px){ .soon-text{ font-size:var(--fs-h3); line-height:var(--lh-h3); letter-spacing:var(--ls-h3); } }
+/* coming soon over a picture: the photo sinks back into the card's own colour and the words sit in it in soft,
+   see-through white, with no glow behind them, so they read as part of the picture */
+.card-media:has(.soon-over){ background:var(--pc); }
+.card-media:has(.soon-over) .art img{ opacity:var(--soon-fade, .42); filter:saturate(.7) blur(var(--soon-blur, 0px));
+  transform:scale(calc(1 + var(--soon-blur, 0px) / 60px)); }
+/* work in progress: a small frosted pill in the thumbnail's top-left, in the section label's voice */
+.soon-over{ position:absolute; inset:0; z-index:2; padding:var(--s4); pointer-events:none; }
+.soon-pill{ display:inline-flex; align-items:center; gap:var(--s2); height:24px; padding:0 10px; border-radius:var(--r-full);
+  color:var(--text); background:color-mix(in srgb, var(--bg) 70%, transparent); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  box-shadow:0 0 0 1px color-mix(in srgb, var(--hairline) 80%, transparent); }
+.soon-pill .dot{ width:6px; height:6px; border-radius:var(--r-full); background:var(--accent); flex-shrink:0; }
+.card.playing .card-media .art.soon{ animation:none; }
+@media (hover:none){ .kbd-hint{ display:none; } }
+
+.media{ position:relative; overflow:hidden; aspect-ratio:4 / 3; max-width:100%; border-radius:var(--r-md); background:var(--surface); box-shadow:inset 0 0 0 1px var(--hairline); }
+.media > .art{ position:absolute; inset:0; opacity:0; transition:opacity var(--dur-preview) var(--ease), transform var(--dur-reveal) var(--ease); }
+.media > .art.on{ opacity:1; }
+.media svg{ display:block; width:100%; height:100%; }
+/* films are shown whole; any strip around them takes the film's own background, so nothing is cropped */
+.art-video{ background:var(--media-bg, transparent); }
+.art video{ display:block; width:100%; height:100%; object-fit:contain; background:var(--media-bg, transparent); }
+/* in a card the film is cropped to the work itself: 1.4 brings the component to the frame edges and trims the step
+   heading and caption, which the project page then reveals as the film settles to its full frame */
+:root{ --film-zoom:1.4; --film-shift:0%; }
+.card .art video{ transform:translateY(var(--film-shift)) scale(var(--film-zoom)); }
+/* real screens: fill the film from the top, where the product's headline lives */
+.art img{ display:block; width:100%; height:100%; object-fit:cover; object-position:50% 0; }
+/* hover scroll: a screen inside a card reads down the page at a steady speed, holds at the bottom,
+   and glides back up when the pointer leaves; --pan and --pan-dur are measured per card */
+.card-media .art.pan img{ position:absolute; top:0; left:0; height:auto; object-fit:initial;
+  transform:translateY(0); transition:transform 700ms var(--ease); }
+@media (hover:hover){
+  .card:hover .card-media .art.pan img, .card:focus-visible .card-media .art.pan img{
+    transform:translateY(var(--pan, 0px)); transition:transform var(--pan-dur, 2s) cubic-bezier(0.45, 0, 0.55, 1) 150ms; }
+}
+.card.playing .card-media .art.pan{ animation:none; }
+@media (prefers-reduced-motion: reduce){ .card .card-media .art.pan img{ transform:none !important; } }
+/* story frames: every chapter image sits in the same 4:3 frame, always at full width so no side is ever cut,
+   and hung from the top where a screen's headline lives. A taller screen is trimmed at the bottom; a wider one
+   leaves a sliver below it, filled with the screen's own bottom edge (--shot-bg) so it can't be seen */
+.media.shot{ background:var(--shot-bg, var(--surface)); }
+.media.shot img{ display:block; width:100%; height:auto; }
+/* a still shown whole and centred in the frame, like the films; the strips take the still's own paper */
+.media.shot.fit img{ height:100%; object-fit:contain; }
+/* a film sits whole inside the shared frame; the frame takes the film's own canvas colour, so there is no seam */
+.media.clip video{ display:block; width:100%; height:100%; object-fit:contain; background:var(--shot-bg); }
+.media .tag{ position:absolute; left:var(--s3); bottom:var(--s3); z-index:2; }
+
+/* ---------- project cards: each project owns one colour; the film sits tilted inside ---------- */
+.cards{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--gutter); }
+@media (max-width:720px){ .cards{ grid-template-columns:1fr; } }
+.card{
+  --ink:var(--pi); --ink-2:color-mix(in srgb, var(--pi) 80%, var(--pc));
+  position:relative; display:block; isolation:isolate; overflow:hidden; aspect-ratio:5 / 4;
+  border-radius:var(--r-lg); color:var(--ink);
+  transition:transform 120ms var(--ease);
+}
+/* the colour is its own layer so the zoom can grow a clean shape, never a stretched picture */
+.card-bg{ position:absolute; inset:0; z-index:0; border-radius:inherit; background:var(--pc); box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pi) 8%, transparent); }
+.card:active{ transform:scale(.99); }
+/* a closed card (closed:true) is shown but not offered: no pointer, no press, no lift, no arrow */
+.card.is-closed{ cursor:default; }
+.card.is-closed:active{ transform:none; }
+.card.is-closed:hover .card-media{ transform:translate(-50%, -50%); }
+@media (max-width:1023px){ .card.is-closed:hover .card-media{ transform:none; } }
+.card:focus-visible{ outline:2px solid var(--accent); outline-offset:3px; }
+/* one edge, two lines: the film owns the card, the story sits bottom left */
+.card-foot{ position:absolute; left:var(--s6); right:var(--s6); bottom:var(--s6); z-index:3; color:var(--ink);
+  display:flex; flex-direction:column; gap:2px; font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); }
+/* one line each, always: anything longer ends in an ellipsis so every card keeps the same balance */
+.card-title, .card-outcome{ display:block; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.card-title{ font-weight:500; }
+.card-outcome{ color:var(--ink-2); }
+/* a card line can have a shorter version, used whenever the card itself is too narrow for the long one */
+.card{ container:card / inline-size; }
+.cl-short{ display:none; }
+/* laptop-sized cards: the full line may wrap to two lines; levelCardLines() gives the rest of that row the same
+   room (--row-lines) so titles stay level. Phone-sized cards switch to the short line */
+@container card (min-width:400px) and (max-width:627px){
+  .card-outcome{ white-space:normal; display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:2; min-height:calc(var(--row-lines, 1) * var(--lh-body-sm)); }
+}
+@container card (max-width:399px){ .cl-long{ display:none; } .cl-short{ display:inline; } }
+.card .todo{ height:18px; color:var(--ink-2); border-color:color-mix(in srgb, var(--ink-2) 70%, transparent); margin-right:var(--s1); }
+/* the film: a wide 16:10 frame in the space above the text. That space is split 60/40, so the film sits a little
+   nearer its title than the card's top edge and reads as one unit with it; a line that wraps lifts the film
+   instead of running into it. 47.5cqw is the film's height (76% of the card's width, at 16:10).
+   It is also the start and end point of the zoom, where it becomes the project's hero image. */
+:root{ --film-w:76%; --film-above:.6; }
+.card{ --foot-h:calc(var(--s6) + 2px + (1 + var(--row-lines, 1)) * var(--lh-body-sm)); }
+.card-media{
+  position:absolute; z-index:2; left:50%;
+  top:calc(var(--film-above) * (100% - var(--foot-h)) + (.5 - var(--film-above)) * 47.5cqw); width:var(--film-w); aspect-ratio:16 / 10; border-radius:var(--r-media);
+  --text:var(--t0); --text-muted:var(--tm0); --hairline:var(--h0); --surface:var(--s0);
+  background:var(--bg); box-shadow:var(--shadow-media), inset 0 0 0 1px color-mix(in srgb, var(--pi) 12%, transparent);
+  transform:translate(-50%, -50%); transition:transform var(--dur-reveal) var(--ease);
+}
+.card:hover .card-media, .card:focus-visible .card-media{ transform:translate(-50%, -51.5%) scale(1.02); }
+.card.playing .card-media .art{ animation:drift 9s ease-in-out infinite alternate; }
+/* film cards stay perfectly still: the film already moves, so no drift and no hover lift on its frame */
+.card.playing .card-media .art-video{ animation:none; }
+@media (min-width:1024px){ .card:has(.art-video):hover .card-media, .card:has(.art-video):focus-visible .card-media{ transform:translate(-50%, -50%); } }
+@keyframes drift{ from{ transform:scale(1); } to{ transform:scale(1.07) translate(-2%, -1.5%); } }
+.card-foot .go{ display:inline-block; margin-left:var(--s2); opacity:0; transform:translateX(-4px); transition:opacity var(--dur-hover) var(--ease), transform var(--dur-hover) var(--ease); }
+.card:hover .go, .card:focus-visible .go{ opacity:1; transform:none; }
+@media (hover:none){ .card .go{ opacity:1; transform:none; } }
+/* phones and tablets: the card is as tall as its content, with the same 16px all round, so the film never floats
+   in empty space (a 5:4 card that narrow leaves too little room above and below the film) */
+@media (max-width:1023px){
+  .card{ aspect-ratio:auto; display:flex; flex-direction:column; gap:20px; padding:var(--s4); }
+  .card-media{ position:relative; left:auto; top:auto; width:100%; transform:none; }
+  .card:hover .card-media, .card:focus-visible .card-media{ transform:none; }
+  .card-foot{ position:relative; left:auto; right:auto; bottom:auto; }
+}
+.hint{ margin-top:var(--s6); }
+
+/* schematic placeholders: hairline drawings until films arrive */
+.sk-o{ fill:none; stroke:var(--text-muted); stroke-width:1; vector-effect:non-scaling-stroke; }
+.sk-h{ fill:none; stroke:var(--hairline); stroke-width:1; vector-effect:non-scaling-stroke; }
+.sk-d{ fill:none; stroke:var(--text-muted); stroke-width:1; stroke-dasharray:4 3; vector-effect:non-scaling-stroke; }
+.sk-bg{ fill:var(--bg); }
+.sk-f{ fill:var(--hairline); }
+.sk-t{ fill:var(--text); }
+.sk-m{ fill:var(--text-muted); }
+.sk-txt{ fill:var(--text-muted); font-family:var(--font-mono); font-size:9px; letter-spacing:.06em; }
+.sk-big{ fill:var(--text); font-family:var(--font-sans); font-weight:500; font-size:44px; letter-spacing:-.03em; }
+
+
+/* ---------- contact ---------- */
+.contact-main{ grid-column:1 / span 8; display:flex; flex-direction:column; gap:var(--s8); }
+@media (max-width:720px){ .contact-main{ grid-column:1 / -1; } }
+/* the sign-off: "Let's talk" at the name's size, then two lines in the intro's voice. Links are the intro's quiet
+   underline; the email is a button that copies, and a small Copied fades in beside it */
+.contact-main{ gap:var(--s6); }
+.contact-h{ font-size:var(--fs-h3); line-height:var(--lh-h3); letter-spacing:var(--ls-h3); font-weight:500; color:var(--text); }
+.contact-copy{ display:flex; flex-direction:column; gap:var(--s4); max-width:60ch; }
+.contact-copy p{ font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); color:var(--text-soft); text-wrap:pretty; }
+.contact-copy .link-quiet{ color:var(--text); }
+/* the copy icon: a quiet glyph beside the address, inside the line so nothing shifts. Its hit area is padded
+   out with a negative margin, and on copy it turns to a check while Copied fades in */
+.mail-wrap{ white-space:nowrap; }
+.copy-btn{ display:inline-grid; place-items:center; width:24px; height:24px; margin:-4px -2px -4px var(--s1); vertical-align:middle; border-radius:var(--r-sm);
+  color:var(--text-muted); transition:color var(--dur-hover) var(--ease), background-color var(--dur-hover) var(--ease); }
+.copy-btn:hover{ color:var(--text); background:color-mix(in srgb, var(--text) 8%, transparent); }
+.copy-btn:focus-visible{ outline-offset:1px; }
+.copy-btn svg{ grid-area:1 / 1; fill:none; stroke:currentColor; stroke-width:1.4; stroke-linecap:round; stroke-linejoin:round; transition:opacity 160ms var(--ease), transform 160ms var(--ease); }
+.copy-btn .ci-done{ opacity:0; transform:scale(.8); }
+.copy-btn.is-done{ color:var(--accent); }
+.copy-btn.is-done .ci-copy{ opacity:0; transform:scale(.8); }
+.copy-btn.is-done .ci-done{ opacity:1; transform:none; }
+.copied{ display:inline-block; margin-left:var(--s2); font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); text-transform:uppercase;
+  color:var(--accent); opacity:0; transform:translateY(2px); transition:opacity 200ms var(--ease), transform 200ms var(--ease); vertical-align:1px; }
+.copy-btn.is-done + .copied{ opacity:1; transform:none; }
+.clock{ font-variant-numeric:tabular-nums; }
+.btn{ display:inline-flex; align-items:center; justify-content:center; gap:var(--s2); height:var(--control); padding:0 var(--s4); border-radius:var(--r-sm); font-size:var(--fs-caption); line-height:1; font-weight:500; white-space:nowrap;
+  transition:background-color var(--dur-hover) var(--ease), transform 120ms var(--ease), box-shadow var(--dur-hover) var(--ease); }
+.btn:active{ transform:scale(.97); }
+.btn:disabled{ opacity:.45; cursor:not-allowed; transform:none; }
+.btn-primary{ background:var(--btn-bg); color:var(--btn-text); min-width:96px; }
+.btn-primary:hover{ background:var(--btn-bg-hover); }
+.btn-ghost{ color:var(--text); box-shadow:inset 0 0 0 1px var(--hairline); }
+.btn-ghost:hover{ background:var(--surface); }
+.btn .ok{ display:none; }
+.btn.is-done .ok{ display:inline; } .btn.is-done .idle{ display:none; }
+.foot{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:var(--s4); padding-block:var(--s8) var(--s12); }
+.foot-links{ display:flex; flex-wrap:wrap; gap:var(--s2) var(--s6); }
+.foot-link{ transition:color var(--dur-hover) var(--ease); }
+.foot-link:hover{ color:var(--text); }
+
+/* ---------- pages (project, about) ---------- */
+/* back: quiet text, no box; full colour on hover, arrow nudges left */
+.page-bar .back{ position:relative; display:inline-flex; align-items:baseline; gap:6px; border-radius:var(--r-sm);
+  font-size:var(--fs-caption); line-height:var(--lh-caption); font-weight:400; color:var(--text-muted);
+  transition:color var(--dur-hover) var(--ease), transform 120ms var(--ease); }
+.page-bar .back::before{ content:""; position:absolute; inset:-12px -8px; }
+.page-bar .back:hover{ color:var(--text); }
+.page-bar .back:hover .ba{ transform:translateX(-3px); }
+.page-bar .back:active{ transform:scale(.97); }
+.page-bar .ba{ display:inline-block; transition:transform var(--dur-hover) var(--ease); }
+
+/* project page: title on top, then the hero (the card's film, grown), then the business case and chapters in one reading column.
+   Each chapter is an image with its text underneath, on a steady rhythm. */
+/* the story ends with room to land before the page does */
+.story{ padding-bottom:var(--s32); }
+@media (max-width:720px){ .story{ padding-bottom:var(--s24); } }
+/* the reading column: a comfortable measure, centred exactly under the 960 images, and the text fills it,
+   so every block shares one left edge and one centre with the pictures above and below */
+.story .col{ max-width:600px; margin-inline:auto; }
+/* every big screen on a project page shares one frame (960 x 650 at full width), so they read as a set */
+.story{ --wide-ratio:960 / 650; }
+.hero-film{ width:min(100%, 960px); aspect-ratio:var(--wide-ratio); margin:var(--rd-near) auto 0; }
+/* one frame for every screen on a project page: the same radius, a hairline ring where it meets the page, and a
+   faint inner edge drawn over the screen itself, so each sits on the page as an object rather than a paste */
+.story .media{ border-radius:var(--r-media); box-shadow:0 0 0 1px var(--hairline); }
+.story .media::after{ content:''; position:absolute; inset:0; z-index:3; border-radius:inherit;
+  box-shadow:inset 0 0 0 1px rgb(0 0 0 / .07); pointer-events:none; }
+/* light theme: one clean hairline at low contrast around each screen, no shadow and no inner edge */
+:root[data-mode="light"] .story .media{ box-shadow:0 0 0 1px rgb(0 0 0 / .08); }
+:root[data-mode="light"] .story .media::after{ box-shadow:none; }
+/* the hero image keeps its natural height so a hover-scroll position can carry into the zoom */
+.hero-film .art img{ position:absolute; top:0; left:0; width:100%; height:auto; object-fit:initial; }
+/* photographs fill the frame around their subject (--img-pos) in the card and the hero alike; they never scroll */
+.art.photo img, .hero-film .art.photo img{ height:100%; object-fit:cover; object-position:var(--img-pos, 50% 50%); }
+
+.p-head{ display:flex; flex-direction:column; gap:var(--s3); margin-top:var(--s8); }
+/* a project's focus, in small muted type under its title, split by quiet middle dots */
+.p-tags{ display:flex; flex-wrap:wrap; list-style:none; margin:0; padding:0; font-size:var(--fs-caption); line-height:var(--lh-caption); color:var(--text-muted); }
+.p-tags li + li::before{ content:'·'; margin:0 var(--s2); opacity:.6; }
+.p-title{ font-size:var(--fs-h3); line-height:var(--lh-h3); letter-spacing:var(--ls-h3); font-weight:500; text-wrap:balance; }
+/* a thesis header: the project's name as a quiet eyebrow, the claim as the title in one confident step up,
+   and one soft line where only the numbers are lit. Three lines of type and air, nothing boxed */
+.p-title.thesis{ font-size:var(--fs-h2); line-height:var(--lh-h2); letter-spacing:var(--ls-h2); }
+.p-head:has(.thesis){ gap:0; }
+.p-eyebrow{ margin-bottom:var(--s3); }
+.p-outcome{ margin:var(--s4) 0 0; font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); color:var(--text-muted); }
+.p-outcome .o{ white-space:nowrap; }
+.p-outcome .n{ color:var(--text); }
+.p-outcome .sep{ margin:0 var(--s1); opacity:.6; }
+@media (max-width:720px){ .p-title.thesis{ font-size:30px; line-height:36px; } }
+/* the business case: a small title and a few lines, the first thing read after the hero */
+/* spacing: one even step down the page, so image, text and the next image sit the same distance apart
+   (--rd-near, --rd-step and --rd-far are all that step); --rd-group is the tight gap inside a group of pictures */
+.story{ --rd-group:var(--s4); --rd-even:calc(var(--s24) + var(--s4));
+  --rd-near:var(--rd-even); --rd-step:var(--rd-even); --rd-far:var(--rd-even); }
+@media (max-width:720px){ .story{ --rd-even:var(--s16); } }
+.chapter.no-media{ margin-top:var(--rd-step); }
+.p-case{ display:flex; flex-direction:column; gap:var(--s2); margin-top:var(--rd-near); }
+.p-case p{ font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); color:var(--text-soft); }
+
+.chapter{ margin-top:var(--rd-far); }
+.chapter .media{ border-radius:var(--r-media); }
+.chapter .media{ aspect-ratio:4 / 3; }
+.ch-wide > .media:not(.natural){ aspect-ratio:var(--wide-ratio); }
+/* scale varies down the page: crops and wide screens keep their own shape, and some break out of the text column */
+.story .media.natural{ aspect-ratio:auto; }
+.story{ --wide:min(960px, calc(100vw - 2 * var(--s4))); }
+.ch-wide > .media, .ch-details{ width:var(--wide); max-width:none; margin-inline:calc((100% - var(--wide)) / 2); }
+/* text beside its picture: the words stay on the text column's left edge, the crop reaches out to the wide edge */
+.ch-side{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,400px); column-gap:var(--s12); align-items:center;
+  margin-right:calc((100% - var(--wide)) / 2); }
+.ch-side > .media{ grid-column:2; grid-row:1; }
+.ch-side > .ch-text{ grid-column:1; grid-row:1; margin-top:0; }
+.ch-details{ display:grid; grid-template-columns:var(--cols, repeat(2, minmax(0,1fr))); gap:var(--s4); margin-top:var(--s4); }
+/* a crop that runs on past its edge fades out there, into the white of its own card */
+.media.shot:has(img.fade-right){ background:#fff; }
+img.fade-right{ -webkit-mask-image:linear-gradient(to right, #000 82%, transparent); mask-image:linear-gradient(to right, #000 82%, transparent); }
+/* close-ups under the hero, then the first section a little further down, as under the offer close-ups */
+.hero-details + .col > .p-case{ margin-top:var(--rd-near); }
+.detail{ margin:0; display:flex; flex-direction:column; gap:var(--s2); }
+.detail figcaption{ font-size:var(--fs-caption); line-height:var(--lh-caption); color:var(--text-muted); }
+.ch-wide > .ch-details + .ch-text{ margin-top:var(--rd-near); }
+/* a pair that opens a section: two equal halves across the wide row, the text following as usual */
+.ch-details.ch-pair{ margin-top:0; }
+/* a half pair: two equal boxes, each exactly half the height of the wide frame above, so the pair reads as one
+   row under it. Each screen is cropped inside its box at a position chosen to land on clean edges */
+.ch-details.half .media{ height:calc(var(--wide) / (var(--wide-ratio)) / 2); }
+.ch-details.half .media img{ height:100%; object-fit:cover; object-position:var(--pos, 50% 50%); }
+@media (max-width:720px){ .ch-details.half .media{ height:auto; } .ch-details.half .media img{ height:auto; } }
+@media (max-width:720px){
+  .ch-side{ display:block; margin-right:0; }
+  .ch-side > .ch-text{ margin-top:var(--rd-near); }
+  .ch-details{ grid-template-columns:1fr; }
+}
+.ch-text{ display:flex; flex-direction:column; gap:var(--s2); margin-top:var(--rd-near); }
+.chapter.no-media .ch-text{ margin-top:0; }
+/* text that introduces its film: the words first, then the film one even step below, the same gap as everywhere else */
+.ch-textfirst > .ch-text{ margin-top:0; }
+.ch-textfirst > .media{ margin-top:var(--rd-near); }
+/* a stack: frames of one section, one under another at the tight group gap */
+.ch-wide > .media + .media{ margin-top:var(--rd-group); }
+.ch-label{ display:flex; align-items:center; gap:var(--s2); }
+.ch-heading{ font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); font-weight:500; }
+/* section number: a small mono figure in the accent, set just ahead of the heading */
+.ch-num{ margin-right:var(--s3); font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); font-weight:400; color:var(--accent); font-variant-numeric:tabular-nums; }
+.ch-heading .todo{ margin-left:var(--s1); vertical-align:1px; }
+.ch-text p{ font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); color:var(--text-soft); }
+/* assumed → found. Two columns joined by an arrow, a dashed hairline between rows. The assumption is muted,
+   the finding is full strength. Phones stack each pair */
+/* the assumptions table sits on the text column, sharing its left and right edges with every heading and paragraph */
+.flip{ margin-top:var(--s6); }
+.flip-head, .flip-row{ display:grid; grid-template-columns:minmax(0,1fr) var(--s6) minmax(0,1fr); column-gap:var(--s4); }
+.flip-head{ padding-bottom:var(--s3); font-family:var(--font-mono); font-size:var(--fs-label); line-height:var(--lh-label); letter-spacing:var(--ls-label); text-transform:uppercase; color:var(--text-muted); }
+.flip-rows{ list-style:none; margin:0; padding:0; border-top:1px dashed var(--hairline); }
+.flip-row{ padding-block:var(--s6); border-bottom:1px dashed var(--hairline); font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); }
+.flip-row:last-child{ border-bottom:0; padding-bottom:0; }
+.flip-row p{ margin:0; }
+.flip-a{ color:var(--text-muted); }
+.flip-arrow{ color:var(--text-muted); text-align:center; }
+.flip-b{ color:var(--text); }
+/* the per-row labels are for screen readers on wide screens, and visible once the pairs stack on phones */
+.flip-k{ position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+@media (max-width:720px){
+  .flip-head, .flip-arrow{ display:none; }
+  .flip-row{ grid-template-columns:1fr; row-gap:var(--s3); }
+  .flip-k{ position:static; width:auto; height:auto; overflow:visible; clip:auto; display:block; margin-bottom:var(--s1);
+    font-family:var(--font-mono); font-size:var(--fs-label); line-height:var(--lh-label); letter-spacing:var(--ls-label); text-transform:uppercase; color:var(--text-muted); }
+}
+/* results as a short list: a small muted dot, then the line */
+.ch-points{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:var(--s2); font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); color:var(--text-soft); }
+.ch-points li{ display:grid; grid-template-columns:var(--s4) minmax(0,1fr); }
+.ch-points li::before{ content:''; width:4px; height:4px; margin-top:10px; border-radius:var(--r-full); background:var(--text-muted); }
+/* a result's figure is lit in full white, as in the header's outcome line, the rest stays soft */
+.ch-points .n{ color:var(--text); font-weight:500; }
+/* the case study's last word: section 06 like the rest, the two principles in body type */
+/* not shown here: a quiet panel as wide as the pictures, the last object on the page. The heading and the
+   invitation hold the left, the left-out parts are listed on the right, each named and said in one line */
+.p-more{ width:var(--wide); max-width:none; margin-inline:calc((100% - var(--wide)) / 2); margin-top:var(--rd-far);
+  display:grid; grid-template-columns:minmax(0,5fr) minmax(0,7fr); grid-template-areas:'head list' 'end list';
+  grid-template-rows:auto 1fr; column-gap:var(--s16); padding:var(--s12); border-radius:var(--r-lg);
+  background:var(--surface); box-shadow:inset 0 0 0 1px var(--hairline); }
+:root[data-mode="light"] .p-more{ box-shadow:inset 0 0 0 1px rgb(0 0 0 / .06); }
+.pm-head{ grid-area:head; display:flex; flex-direction:column; }
+.pm-title{ margin-top:var(--s3); font-size:var(--fs-h3); line-height:var(--lh-h3); letter-spacing:var(--ls-h3); font-weight:500; color:var(--text); text-wrap:balance; }
+.pm-head p, .pm-end{ font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); color:var(--text-soft); }
+.pm-head p{ margin-top:var(--s4); }
+.pm-list{ grid-area:list; list-style:none; margin:0; padding:0; font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); color:var(--text-soft); }
+.pm-list li{ display:grid; grid-template-columns:var(--s8) minmax(0,1fr); padding-block:var(--s4); border-top:1px solid var(--hairline); }
+.pm-list li:first-child{ padding-top:0; border-top:0; }
+.pm-list li:last-child{ padding-bottom:0; }
+.pm-list b{ display:block; color:var(--text); font-weight:500; }
+.pm-n{ font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); color:var(--text-muted); line-height:var(--lh-body-sm); font-variant-numeric:tabular-nums; }
+.pm-end{ grid-area:end; align-self:end; margin-top:var(--s8); }
+.pm-end a{ color:var(--text); font-weight:500; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:3px;
+  text-decoration-color:color-mix(in srgb, currentColor 30%, transparent); transition:text-decoration-color var(--dur-hover) var(--ease); white-space:nowrap; }
+.pm-end a:hover{ text-decoration-color:currentColor; }
+.pm-end .arr{ display:inline-block; color:var(--text-muted); transition:transform var(--dur-hover) var(--ease), color var(--dur-hover) var(--ease); }
+.pm-end a:hover .arr{ transform:translateX(3px); color:var(--text); }
+@media (max-width:720px){
+  .p-more{ grid-template-columns:minmax(0,1fr); grid-template-areas:'head' 'list' 'end'; grid-template-rows:auto; padding:var(--s6); }
+  .pm-list{ margin-top:var(--s8); }
+}
+.ch-quote{ font-size:var(--fs-h3); line-height:var(--lh-h3); letter-spacing:var(--ls-h3); font-weight:500; text-wrap:balance; }
+.ph-center{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--s2); text-align:center; padding:var(--s6); }
+
+
+.end-space{ height:var(--s16); }
+
+/* about page */
+.about-open{ min-height:calc(100svh - var(--bar)); align-items:center; padding-block:var(--s6) var(--s12); row-gap:var(--s8); }
+.about-text{ grid-column:1 / span 6; display:flex; flex-direction:column; gap:var(--s6); }
+.about-fig{ grid-column:8 / span 5; display:flex; justify-content:flex-end; }
+.about-fig .media{ width:min(100%, calc((100svh - var(--bar) - var(--s16)) * 4 / 5)); }
+@media (max-width:900px){ .about-open{ min-height:0; } .about-text{ grid-column:1 / -1; order:2; } .about-fig{ grid-column:1 / -1; order:1; justify-content:flex-start; } .about-fig .media{ width:min(100%, 320px); } }
+.about-sec{ padding-block:var(--s16); border-top:1px solid var(--hairline); }
+.about-sec > .label{ display:block; margin-bottom:var(--s8); }
+.tiles{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:var(--gutter); }
+.tiles.three{ grid-template-columns:repeat(3, minmax(0,1fr)); }
+@media (max-width:720px){ .tiles, .tiles.three{ grid-template-columns:repeat(2, minmax(0,1fr)); } }
+.tile{ display:flex; flex-direction:column; gap:var(--s3); }
+.tile .media{ aspect-ratio:1 / 1; }
+.tiles.three .tile .media{ aspect-ratio:3 / 2; }
+.two-col{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--s12) var(--gutter); }
+@media (max-width:720px){ .two-col{ grid-template-columns:1fr; } }
+.two-col > div{ display:flex; flex-direction:column; gap:var(--s3); align-items:flex-start; }
+
+/* ---------- view transitions: one choreography per direction (set on :root as data-vt) ----------
+   open       the card dissolves with the home page while its film flies out and grows into the hero image;
+              the title and text rise in above and below it
+   close      text leaves first, the hero shrinks back into its card's film, home comes forward around it
+   close-far  scrolled away from the hero: the whole page shrinks into its card
+   swap       project to project: the hero crossfades in place
+   The film is shown at its final, sharp rendering for the whole flight, never an enlarged snapshot. */
+@keyframes vt-out{ to{ opacity:0; } }
+@keyframes vt-fade{ from{ opacity:0; } }
+@keyframes vt-recede{ to{ opacity:0; transform:scale(.97); } }
+@keyframes vt-forward{ from{ opacity:0; transform:scale(.97); } }
+@keyframes vt-shrink{ 60%{ opacity:1; } to{ opacity:0; transform:translate(var(--vt-tx), var(--vt-ty)) scale(var(--vt-s)); border-radius:var(--vt-r); } }
+
+::view-transition-group(*){ animation-timing-function:var(--ease-move); }
+::view-transition-group(stage){ z-index:5; }
+::view-transition-image-pair(stage){ overflow:hidden; border-radius:var(--r-media); }
+::view-transition-old(stage), ::view-transition-new(stage){ width:100%; height:100%; object-fit:cover; object-position:50% 0; }
+::view-transition-old(root){ animation:vt-out var(--dur-state) var(--ease) both; }
+::view-transition-new(root){ animation:vt-fade var(--dur-state) var(--ease) both; }
+
+:root[data-vt="open"]::view-transition-group(stage){ animation-duration:var(--dur-page); }
+:root[data-vt="open"]::view-transition-old(stage){ animation:none; opacity:0; }
+:root[data-vt="open"]::view-transition-new(stage){ animation:none; opacity:1; }
+:root[data-vt="open"]::view-transition-old(root){ animation:vt-recede 360ms var(--ease) both; }
+:root[data-vt="open"]::view-transition-new(root){ animation:vt-fade 360ms var(--ease) 220ms both; }
+
+:root[data-vt="close"]::view-transition-group(stage), :root[data-vt="swap"]::view-transition-group(stage){ animation-duration:var(--dur-close); }
+/* closing: the hero (caught mid-scroll) hands over to the card's screen, which starts at the same place and glides to the top */
+:root[data-vt="close"]::view-transition-old(stage){ animation:vt-out var(--dur-close) var(--ease) both; }
+:root[data-vt="close"]::view-transition-new(stage){ animation:vt-fade var(--dur-close) var(--ease) both; }
+:root[data-vt="close"]::view-transition-old(root), :root[data-vt="swap"]::view-transition-old(root){ animation:vt-out 160ms var(--ease) both; }
+:root[data-vt="close"]::view-transition-new(root), :root[data-vt="close-far"]::view-transition-new(root){ animation:vt-forward var(--dur-close) var(--ease-move) both; }
+:root[data-vt="close-far"]::view-transition-old(root){ z-index:1; mix-blend-mode:normal; animation:vt-shrink var(--dur-close) var(--ease-move) both; }
+:root[data-vt="close-far"]::view-transition-new(root){ mix-blend-mode:normal; }
+
+:root[data-vt="swap"]::view-transition-new(root){ animation:vt-fade 300ms var(--ease) 120ms both; }
+
+/* the incoming page is live under the transition, so its own text can be staggered in */
+.p-head > :nth-child(2), .about-text > :nth-child(2){ --k:1; }
+.p-head > :nth-child(3), .about-text > :nth-child(3){ --k:2; }
+.p-head > :nth-child(4), .about-text > :nth-child(4){ --k:3; }
+:root:is([data-vt="open"], [data-vt="swap"]) :is(.p-head, .about-text) > *{ animation:rise 420ms var(--ease) both; animation-delay:calc(260ms + var(--k, 0) * 45ms); }
+:root[data-vt="close"] .card.is-selected :is(.card-top, .card-foot){ animation:vt-fade 240ms var(--ease) 360ms both; }
+
+#app{ transition:opacity 125ms var(--ease); }
+#app.fading{ opacity:0; }
+
+@media (prefers-reduced-motion: reduce){
+  .intro .ch, .reveal{ animation:none; }
+  *,*::before,*::after{ transition-duration:0ms !important; }
+  #app{ transition:opacity 150ms linear !important; }
+  .row:active, .btn:active{ transform:none; }
+}
+
+</style>
+
+<div id="app">
+
+<!-- ================= HOME ================= -->
+<main id="view-home">
+  <header class="wrap top"><div class="bar bar-end"><div class="theme-slot"></div></div></header>
+
+  <section class="hero wrap" aria-label="Introduction">
+    <div class="grid"><div class="hero-main">
+      <div class="who">
+        <h1 class="name intro" id="name" aria-label="Nuwan Withanage">Nuwan Withanage</h1>
+        <p class="role reveal" style="--d:1">Staff product designer</p>
+      </div>
+      <p class="hero-line reveal" style="--d:2">I design large B2B and enterprise products where the interface, the workflow and the business model connect. For 10+ years I’ve helped teams decide what’s worth building before they build it.</p>
+      <p class="proof body reveal" style="--d:3">Outside work I host the <a class="link-quiet" href="https://thenuwan.substack.com/" target="_blank" rel="noopener">Designing Up</a> podcast about design leadership and mentor designers on ADPList.</p>
+    </div></div>
+  </section>
+
+  <section class="sec wrap" id="projects" aria-labelledby="work-h">
+    <div class="sec-head">
+      <h2 class="label" id="work-h"><span class="dot" aria-hidden="true"></span>Selected work</h2>
+      <span class="label kbd-hint">Press 1–2 to open</span>
+    </div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section class="sec wrap" id="contact" aria-labelledby="contact-h">
+    <div class="sec-head"><h2 class="label"><span class="dot" aria-hidden="true"></span>Contact</h2></div>
+    <div class="grid"><div class="contact-main">
+      <p class="contact-h" id="contact-h">Let’s talk</p>
+      <div class="contact-copy">
+        <p>Email me about roles or design leadership <span class="mail-wrap">at <a class="link-quiet" href="mailto:nuone.withanage@gmail.com"><span id="email">nuone.withanage@gmail.com</span></a><button class="copy-btn" id="copy" type="button" aria-label="Copy email" title="Copy email"><svg class="ci-copy" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="2"/><path d="M10.5 3.5v-.25A1.75 1.75 0 0 0 8.75 1.5h-5.5A1.75 1.75 0 0 0 1.5 3.25v5.5c0 .97.78 1.75 1.75 1.75h.25"/></svg><svg class="ci-done" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg></button><span class="copied" aria-hidden="true">Copied</span></span></p>
+        <p>You can also read my <a class="link-quiet" href="https://drive.google.com/file/d/1iX6Q3J7STLhT56YtFAdMCxtxbCsvWHdd/view?usp=sharing" target="_blank" rel="noopener">resume</a> or listen to <a class="link-quiet" href="https://thenuwan.substack.com/" target="_blank" rel="noopener">Designing Up</a>.</p>
+      </div>
+      <span class="sr" aria-live="polite" id="copy-live" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)"></span>
+    </div></div>
+  </section>
+
+  <footer class="wrap"><div class="foot">
+    <span class="foot-links">
+      <span class="label">© 2026 Nuwan Withanage</span>
+      <span class="label clock" id="clock" aria-label="Local time in Berlin">Berlin</span>
+    </span>
+    <span class="foot-links">
+      <a class="label foot-link" href="https://www.linkedin.com/in/nuwanwith/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+      <a class="label foot-link" href="https://thenuwan.substack.com/" target="_blank" rel="noopener">Substack <span aria-hidden="true">↗</span></a>
+    </span>
+  </div></footer>
+</main>
+
+<!-- ================= PROJECT ================= -->
+<main id="view-project" hidden>
+  <div id="project-body"></div>
+</main>
+
+<!-- ================= ABOUT ================= -->
+<main id="view-about" hidden>
+  <header class="wrap page-bar top"><div class="bar">
+    <button class="back" type="button" data-back><span class="ba" aria-hidden="true">←</span> Back</button>
+    <div class="theme-slot"></div>
+  </div></header>
+
+  <section class="wrap grid about-open">
+    <div class="about-text">
+      <span class="label">About</span>
+      <h1 class="h2">I'm Nuwan, a staff product designer at Spryker. I work on B2B platforms and the systems that help teams design well.</h1>
+      <p class="label"><span class="todo draft">Draft</span> Rewrite in your words, two or three sentences</p>
+    </div>
+    <div class="about-fig">
+      <figure class="media portrait" id="about-portrait">
+        <div class="ph"><svg viewBox="0 0 100 100" aria-hidden="true"><circle class="sk-o" cx="50" cy="36" r="18"/><path class="sk-o" d="M14 96c4-22 18-34 36-34s32 12 36 34"/></svg></div>
+        <span class="todo tag">TODO · Portrait</span>
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap about-sec">
+    <span class="label">What I like to do</span>
+    <div class="tiles">
+      <div class="tile"><div class="media"><div class="ph-center"><span class="todo">TODO · Image</span></div></div><span class="caption muted">Interest one</span></div>
+      <div class="tile"><div class="media"><div class="ph-center"><span class="todo">TODO · Image</span></div></div><span class="caption muted">Interest two</span></div>
+      <div class="tile"><div class="media"><div class="ph-center"><span class="todo">TODO · Image</span></div></div><span class="caption muted">Interest three</span></div>
+      <div class="tile"><div class="media"><div class="ph-center"><span class="todo">TODO · Image</span></div></div><span class="caption muted">Interest four</span></div>
+    </div>
+  </section>
+
+  <section class="wrap about-sec">
+    <span class="label">Where I get inspired</span>
+    <div class="tiles three">
+      <div class="tile"><div class="media"><div class="ph-center"><span class="todo">TODO · Person</span></div></div><span class="caption muted">Name, and why in a few words</span></div>
+      <div class="tile"><div class="media"><div class="ph-center"><span class="todo">TODO · Place</span></div></div><span class="caption muted">Place, and why in a few words</span></div>
+      <div class="tile"><div class="media"><div class="ph-center"><span class="todo">TODO · Work</span></div></div><span class="caption muted">Work, and why in a few words</span></div>
+    </div>
+  </section>
+
+  <section class="wrap about-sec">
+    <div class="two-col">
+      <div>
+        <span class="label">Podcast</span>
+        <p class="h3">Designing Up</p>
+        <p class="body muted"><span class="todo">TODO</span> One line on what the podcast is about.</p>
+        <p class="label">Audience numbers show once you confirm what they measure</p>
+        <a class="arrow-link is-disabled" aria-disabled="true">Listen <span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+      <div>
+        <span class="label">Mentoring</span>
+        <p class="h3">What I mentor on</p>
+        <p class="body muted"><span class="todo">TODO</span> One or two lines on topics and who it is for.</p>
+        <a class="arrow-link is-disabled" aria-disabled="true">Book a session <span class="arr" aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </section>
+  <div class="end-space"></div>
+</main>
+</div>
+
+<script>
+(() => {
+const root = document.documentElement;
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+const lightQ = matchMedia('(prefers-color-scheme: light)');
+const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }, set(k,v){ try{ localStorage.setItem(k,v); }catch(e){} } };
+
+/* ---------- schematic placeholders ---------- */
+const ART = {
+  soon: `<div class="soon"></div>`,
+  ds: `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect class="sk-t" x="32" y="32" width="64" height="20" rx="3"/><rect class="sk-o" x="104" y="32" width="56" height="20" rx="3"/><rect class="sk-d" x="168" y="32" width="48" height="20" rx="3"/>
+    <rect class="sk-o sk-bg" x="32" y="70" width="132" height="200" rx="4"/>
+    <rect class="sk-f" x="40" y="78" width="116" height="78" rx="2"/>
+    <rect class="sk-t" x="40" y="166" width="92" height="6" rx="1"/><rect class="sk-m" x="40" y="178" width="60" height="5" rx="1"/>
+    <rect class="sk-t" x="40" y="194" width="42" height="9" rx="1"/><rect class="sk-m" x="40" y="211" width="52" height="4" rx="1"/>
+    <rect class="sk-o" x="40" y="224" width="44" height="14" rx="2"/><rect class="sk-t" x="40" y="246" width="116" height="16" rx="3"/>
+    <rect class="sk-t" x="196" y="70" width="36" height="36" rx="3"/><rect class="sk-m" x="240" y="70" width="36" height="36" rx="3"/><rect class="sk-f" x="284" y="70" width="36" height="36" rx="3"/><rect class="sk-o sk-bg" x="328" y="70" width="36" height="36" rx="3"/>
+    <text class="sk-big" x="194" y="166">Aa</text><rect class="sk-m" x="268" y="140" width="96" height="5" rx="1"/><rect class="sk-m" x="268" y="152" width="70" height="5" rx="1"/>
+    <rect class="sk-o" x="196" y="196" width="168" height="26" rx="3"/><rect class="sk-t" x="206" y="203" width="1" height="12"/>
+    <rect class="sk-o" x="196" y="232" width="80" height="30" rx="3"/><rect class="sk-o" x="284" y="232" width="80" height="30" rx="3"/>
+  </svg>`,
+  co: `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle class="sk-t" cx="40" cy="40" r="6"/><rect class="sk-h" x="50" y="39.5" width="56" height="1"/><circle class="sk-o sk-bg" cx="114" cy="40" r="6"/><rect class="sk-h" x="124" y="39.5" width="56" height="1"/><circle class="sk-o sk-bg" cx="188" cy="40" r="6"/>
+    <rect class="sk-m" x="32" y="70" width="44" height="5" rx="1"/><rect class="sk-o" x="32" y="80" width="200" height="24" rx="3"/>
+    <rect class="sk-m" x="32" y="116" width="56" height="5" rx="1"/><rect class="sk-o" x="32" y="126" width="200" height="24" rx="3"/>
+    <rect class="sk-m" x="32" y="162" width="36" height="5" rx="1"/><rect class="sk-o" x="32" y="172" width="96" height="24" rx="3"/><rect class="sk-o" x="136" y="172" width="96" height="24" rx="3"/>
+    <rect class="sk-m" x="32" y="208" width="64" height="5" rx="1"/><rect class="sk-o" x="32" y="218" width="200" height="24" rx="3"/>
+    <rect class="sk-o sk-bg" x="256" y="70" width="112" height="200" rx="4"/>
+    <rect class="sk-f" x="266" y="82" width="18" height="18" rx="2"/><rect class="sk-t" x="292" y="85" width="50" height="5" rx="1"/><rect class="sk-m" x="292" y="94" width="30" height="4" rx="1"/>
+    <rect class="sk-f" x="266" y="110" width="18" height="18" rx="2"/><rect class="sk-t" x="292" y="113" width="44" height="5" rx="1"/><rect class="sk-m" x="292" y="122" width="34" height="4" rx="1"/>
+    <rect class="sk-f" x="266" y="138" width="18" height="18" rx="2"/><rect class="sk-t" x="292" y="141" width="56" height="5" rx="1"/><rect class="sk-m" x="292" y="150" width="26" height="4" rx="1"/>
+    <rect class="sk-h" x="266" y="172" width="92" height="1"/>
+    <rect class="sk-m" x="266" y="184" width="40" height="5" rx="1"/><rect class="sk-m" x="330" y="184" width="28" height="5" rx="1"/>
+    <rect class="sk-t" x="266" y="200" width="36" height="8" rx="1"/><rect class="sk-t" x="318" y="200" width="40" height="8" rx="1"/>
+    <rect class="sk-t" x="266" y="244" width="92" height="16" rx="3"/>
+  </svg>`,
+  dsr: `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect class="sk-d" x="24" y="24" width="352" height="252" rx="4"/><rect class="sk-h" x="24" y="46" width="352" height="1"/>
+    <circle class="sk-m" cx="38" cy="35" r="2.5"/><circle class="sk-m" cx="48" cy="35" r="2.5"/><circle class="sk-m" cx="58" cy="35" r="2.5"/>
+    <rect class="sk-d" x="36" y="60" width="80" height="18" rx="2"/><rect class="sk-d" x="36" y="84" width="80" height="18" rx="2"/><rect class="sk-d" x="36" y="108" width="80" height="18" rx="2"/><rect class="sk-d" x="36" y="132" width="80" height="18" rx="2"/>
+    <rect class="sk-d" x="128" y="60" width="156" height="114" rx="3"/><path class="sk-o" d="M198 104 l16 13 -16 13 z"/>
+    <rect class="sk-d" x="128" y="184" width="74" height="52" rx="3"/><rect class="sk-d" x="210" y="184" width="74" height="52" rx="3"/>
+    <rect class="sk-d" x="296" y="60" width="68" height="22" rx="3"/><rect class="sk-d" x="306" y="90" width="58" height="22" rx="3"/><rect class="sk-d" x="296" y="120" width="68" height="34" rx="3"/>
+    <rect class="sk-o" x="296" y="240" width="68" height="24" rx="3"/><rect class="sk-m" x="128" y="250" width="110" height="5" rx="1"/>
+  </svg>`,
+  ai: `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <rect class="sk-o sk-bg" x="32" y="44" width="96" height="44" rx="4"/><text class="sk-txt" x="80" y="70" text-anchor="middle">FIGMA PLUGIN</text>
+    <rect class="sk-o sk-bg" x="152" y="44" width="96" height="44" rx="4"/><text class="sk-txt" x="200" y="70" text-anchor="middle">EDGE</text>
+    <rect class="sk-o sk-bg" x="272" y="44" width="96" height="44" rx="4"/><text class="sk-txt" x="320" y="70" text-anchor="middle">BUILD FLOW</text>
+    <path class="sk-o" d="M128 66 h22 m-5 -4 l5 4 -5 4"/><path class="sk-o" d="M248 66 h22 m-5 -4 l5 4 -5 4"/>
+    <rect class="sk-o sk-bg" x="32" y="112" width="336" height="156" rx="4"/>
+    <rect class="sk-t" x="48" y="130" width="8" height="6" rx="1"/><rect class="sk-t" x="62" y="130" width="140" height="6" rx="1"/>
+    <rect class="sk-m" x="62" y="146" width="220" height="5" rx="1"/><rect class="sk-m" x="62" y="158" width="180" height="5" rx="1"/><rect class="sk-m" x="62" y="170" width="240" height="5" rx="1"/>
+    <rect class="sk-t" x="48" y="194" width="8" height="6" rx="1"/><rect class="sk-t" x="62" y="194" width="96" height="6" rx="1"/>
+    <rect class="sk-m" x="62" y="210" width="200" height="5" rx="1"/><rect class="sk-m" x="62" y="222" width="150" height="5" rx="1"/>
+    <rect class="sk-t" x="48" y="246" width="8" height="6" rx="1"/><rect class="sk-t" x="62" y="245" width="1" height="9"/>
+  </svg>`
+};
+const PH = (what) => `<div class="ph-center"><span class="label">${what}</span></div>`;
+
+/* ---------- content (moves to markdown files in the Astro build) ---------- */
+const T = (s) => ({ text:s, state:'todo' }), D = (s) => ({ text:s, state:'draft' }), F = (s) => ({ text:s, state:'final' });
+const P = [
+  { slug:'design-system', n:'01', title:'Design system for demos', cat:'Systems', status:'Shipped', art:'ds', key:'1', pc:'--p-ds',
+    /* the cover loop: a 16:9 film shown whole in the card and hero frames; any strip around it takes the film's own warm paper */
+    video:{ src:'media/ds/cover-loop.mp4', poster:'media/ds/cover-loop-poster.jpg', w:1920, h:1080 }, mediaBg:'#f1ede5',
+    context: D('Spryker\'s design system, rebuilt in five weeks.'),
+    headline: 'Fixing the first thing buyers see',
+    /* no separate business-case block: section 01 is a chapter of its own, so it can carry a film like the rest */
+    noCase: true,
+    outcome: [{ t:'Spryker' }, { t:'Design system' }, { t:'Lead product designer' }],
+    cardLine: 'Rebuilt the entry point of every deal in under 2 months', cardLineShort: 'The entry point of every deal',
+    frames: [
+      { title:'The risk', textFirst:true, line:F('The risk'), body:['Every enterprise deal starts in our storefront demo shops. I noticed the legacy system behind them was hurting demos and RFI scores and I took it on.'],
+        shot:{ src:'media/ds/before@2x.jpg', w:1920, h:1080, fit:true, bg:'#f2efe8', alt:'Before: the old B2B demo shop, annotated. The header mixes three type treatments, Sale and New pull focus, icon labels sit at about 7 px. The product card has a category heavier than the product name, a View button with no context and uneven padding.' }, wide:true, natural:false },
+      { title:'Business case', textFirst:true, video:{ src:'media/ds/cart-film.mp4', poster:'media/ds/cart-film-poster.jpg', w:1920, h:1080, bg:'#efebe3', alt:'A cart line for brake pads, switched between states from a component panel.' }, line:F('Business case'), body:['I validated the problem with partner feedback and RFI data. Then I framed it as deal risk, not a design cleanup. That got buy-in to fix it with a small team and a tight deadline.'], wide:true, natural:false },
+      { title:'The build', textFirst:true, video:{ src:'media/ds/card-graph.mp4', poster:'media/ds/card-graph-poster.jpg', at:10.1, w:1920, h:1080, bg:'#f2eee6', alt:'The product card component set: its defaults, the design system parts it is built from, and its states.' }, line:F('The build'), body:['One frontend engineer and I replaced the legacy system in under two months. I designed in Figma and built a pipeline with Claude Code that turned those designs into production code.'], wide:true, natural:false },
+      { title:'What went wrong first', textFirst:true, shot:{ src:'media/ds/mobile@2x.jpg', w:1920, h:1080, fit:true, bg:'#f2efe8', alt:'The rebuilt demo shop on three phones: the menu, featured products with the new product card, and a product page.' }, line:F('What went wrong first'), body:['Early output was slop. The agent ignored colour tokens and used the wrong fonts. I stopped prompting harder and fixed the process: sketch first, hand-build the key pieces, use real references, write 10 custom skills. Quality came from the setup, not the model.'], wide:true, natural:false },
+      { title:'The impact', line:F('The impact'), points:[{ n:'~40%', t:'less front-end effort on new demo features, thanks to consistent components.' }, 'UX moved from an RFI weakness to a strength.', '“Demos look outdated” feedback stopped.', 'Customer and partner developers adopted our Storybook to build on the system.'], wide:true, natural:false },
+      { title:'Learnings', line:F('Learnings'), body:['The first impression is the last priority, until it costs a deal.'] },
+    ],
+    more:{ heading:'There’s more behind this page',
+      lead:'I kept this page short so it’s quick to read. These parts are better shown in person.',
+      items:[
+        { t:'Constraints', d:'The limits on team, time and scope, and the trade-offs they forced.' },
+        { t:'Partner insights and RFI data', d:'What solution engineers and partners told us about demos, and the RFI scores that framed it as deal risk.' },
+        { t:'The AI pipeline', d:'How the Figma to production setup works, including the 10 custom skills.' },
+        { t:'How we measured it', d:'The method behind the impact numbers.' },
+      ],
+      end:'Happy to walk you through any of it.' } },
+  { slug:'sales-room', n:'02', title:'Digital sales room', cat:'Judgment', status:'Discovery and validation', art:'dsr', key:'2', pc:'--p-dsr',
+    img:'media/dsr/03-room.jpg', imgSize:[1440, 1477],
+    /* the screens' own bottom edge (sampled): a white sidebar 71px of 1440 wide, its 1px border, then the page grey.
+       Any sliver under a wider screen continues it, so the sidebar runs to the frame's edge instead of floating */
+    shotBg:'linear-gradient(to right, #fff 0 4.931%, #ededed 4.931% 5%, #f6f6f4 5%)',
+    imgAlt:'The buyer’s sales room: a welcome video, the six-step mutual action plan, the configured truck, the team and chat.',
+    context: F('Turn an abstract, hype-driven idea into something concrete enough to validate or stop before committing significant roadmap and resources.'),
+    headline: 'De-risking a €2M platform bet',
+    outcome: [{ t:'Spryker' }, { t:'Product discovery' }, { t:'Lead product designer' }],
+    businessCase: F('The company was under pressure to invest in a Digital Sales Room, driven by analyst hype and internal revenue narratives. I came in to turn an abstract, hype-driven idea into something concrete enough to validate or stop before committing significant roadmap and resources.'),
+    cardLine: 'De-risking a €2M platform bet through discovery & validation', cardLineShort: 'De-risking a €2M platform bet',
+    /* four chapters along the deal, from the buyer's first ask to signature; text is drafted from the screens until the case study lands */
+    frames: [
+      { title:'The discovery', state:'final', heading:'How the discovery was run',
+        body:['I turned the idea into three assumptions and tested each one. 16 customer calls across 4 verticals, checked against ICP data. Buyer and seller journeys mapped separately. Daily synthesis shared with a cross-functional team. High fidelity only where it changed what we learned.'],
+        wide:true, natural:false,
+        video:{ src:'media/dsr/handoff.mp4', poster:'media/dsr/handoff-poster.jpg', w:1920, h:1080, bg:'#e8e7e0', alt:'Screen recording: the buyer\'s request handed over to the seller in the sales room.' },
+        details:[
+          { src:'media/dsr/req-form@2x.jpg', w:1105, h:950, pos:'0 6%', cap:'What the buyer sends', alt:'The request form: 120 trucks needed by March 2027, four files being attached, and a note to the seller.' },
+          { src:'media/dsr/req-sent@2x.jpg', w:920, h:791, pos:'0 6%', cap:'What the seller receives', alt:'The same request as the seller sees it: four attachments, the note from the buyer, and the hand-off from Anna Thompson to Sonia Wagner.' },
+        ], detailsHalf:true },
+      { title:'The assumptions', state:'final', heading:'The assumptions were wrong',
+        rows:[
+          ['Enterprise complexity needs a shared workspace', 'Adoption meant changing entrenched sales cultures.'],
+          ['Lighthouse interest means market demand', 'One customer wanted a bespoke build. That is consulting, not product.'],
+          ['A DSR shortens cycles', 'It needed a major org change first.'],
+        ],
+        wide:true, natural:false,
+        video:{ src:'media/dsr/files.mp4', poster:'media/dsr/files-poster.jpg', w:1920, h:1080, bg:'#e8e7e0', alt:'Screen recording: the project files, with the truck configuration waiting for approval.' } },
+      { title:'The decision', state:'final', heading:'The decision',
+        body:['The ICP was not ready, and building ahead of readiness compounds cost. I framed it as business risk against comparable projects above €2M, and modelled integration, resource and roadmap costs with product. The management saw the work in real time, so it landed without resistance.'],
+        wide:true, natural:false,
+        shot:{ src:'media/dsr/proposal-wide@2x.jpg', w:1920, h:1650, alt:'The final proposal for 120 trucks: line items and the €15,582,000 total, signature boxes, and a side panel with the signing order, the message to Anna and delivery reminders.' } },
+      { title:'The impact', state:'final', heading:'The impact',
+        points:[{ n:'8 months', t:'of roadmap redirected to foundational capabilities.' }, { n:'~€2M', t:'avoided in R&D.' }, 'Focus was redirected to self-service capabilities thanks to the discovery findings.'],
+        closing:['Interest is not readiness.', 'Enthusiasm is not adoption.'] },
+    ],
+    more:{ heading:'There’s more behind this page',
+      lead:'I kept this page short so it’s quick to read. These parts are better shown in person.',
+      items:[
+        { t:'Discovery wireframes', d:'Rough flows for both sides of the deal. High fidelity only where it changed what we learned.' },
+        { t:'Customer calls and synthesis', d:'The notes from every call and the daily synthesis behind each finding.' },
+        { t:'Buyer and seller journeys', d:'Mapped separately and then laid side by side.' },
+        { t:'The cost model', d:'Integration, resource and roadmap costs set against comparable projects above €2M.' },
+      ],
+      end:'Happy to walk you through any of it.' } },
+  { slug:'fitness-events', n:'03', title:'Fitness events organiser', cat:'Tooling', status:'Personal project', art:'ai', key:'3', closed:true, pc:'--p-ai',
+    /* photo: Mathias Reding on Unsplash (Unsplash License), cropped to a 16:10-friendly band around the runner */
+    img:'media/fe/runner.jpg', imgSize:[1600, 1100], photo:true, imgPos:'50% 40%',
+    imgAlt:'A runner in a cap mid-race, the street and crowd blurred by motion',
+    soon:true,
+    context: D('Built my own fitness organiser app for races.'),
+    cardLine: 'Built with AI to solve my own race planning',
+    frames: [ { title:'To confirm', media:PH('TODO · Confirm the fourth project'), line:T('Keep only if it changed how a team ships.') } ] },
+  { slug:'checkout', n:'04', title:'Rethinking B2B checkout', cat:'Craft', status:'Coming soon', art:'soon', key:'4', closed:true, pc:'--p-co',
+    /* an early concept, kept soft: faded and blurred so it reads as work in progress, not finished screens */
+    img:'media/co/concept.jpg', imgSize:[1274, 919], photo:true, imgPos:'50% 0', soon:true, soonFade:.3, soonBlur:3,
+    context: D('Research with internal teams, partners and customers, turned into a prototype.'),
+    cardLine: 'Challenging the status quo of the B2B checkout',
+    frames: [
+      { title:'Problem', media:PH('TODO · Image'), line:T('The problem, in one line.') },
+      { title:'Research', media:PH('TODO · Research artifact'), line:D('Research with internal teams, partners and customers.') },
+      { title:'Prototype', media:PH('TODO · Prototype recording'), line:T('What the prototype tests.') },
+      { title:'Validated insights', media:PH('TODO · Three findings'), line:T('Three findings that changed the design.') },
+      { title:'Status', media:PH('TODO · Current state'), line:T('In progress. What ships next.') },
+    ] },
+];
+
+/* projects that open; a closed one still shows its card on the home page, but has no page yet */
+const OPEN = P.filter(x => !x.closed);
+const esc = (s) => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const line = (o) => `${o.state === 'todo' ? '<span class="todo">TODO</span> ' : o.state === 'final' ? '' : '<span class="todo draft">Draft</span> '}${esc(o.text)}`;
+
+/* ---------- theme ---------- */
+function effectiveTheme(){ return root.dataset.theme || (lightQ.matches ? 'light' : 'dark'); }
+function syncTheme(){
+  const t = effectiveTheme(); root.dataset.mode = t;
+  $$('.theme').forEach(b => b.setAttribute('aria-label', t === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'));
+}
+/* one button; outlined icon: a ring with a sliding shadow (crescent) and eight rays (sun).
+   The shadow hides part of the ring, and its own edge, clipped to the ring, draws the inner curve of the crescent. */
+let themeIds = 0;
+function themeToggle(){
+  const id = 'tm-shadow-' + (++themeIds);
+  const el = document.createElement('button');
+  el.type = 'button'; el.className = 'theme';
+  const rays = Array.from({ length:8 }, (_, i) => {
+    const a = (i * 45 - 90) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+    return `<line x1="${(12 + c * 6.6).toFixed(2)}" y1="${(12 + s * 6.6).toFixed(2)}" x2="${(12 + c * 9.4).toFixed(2)}" y2="${(12 + s * 9.4).toFixed(2)}" style="--i:${i}"/>`;
+  }).join('');
+  el.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true">
+    <mask id="${id}-m"><rect x="-12" y="-12" width="48" height="48" fill="#fff"/><circle class="tm-bite" cx="12" cy="12" r="8" fill="#000"/></mask>
+    <clipPath id="${id}-c"><circle class="tm-core" cx="12" cy="12" r="8.4"/></clipPath>
+    <g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <circle class="tm-core" cx="12" cy="12" r="8" mask="url(#${id}-m)"/>
+      <g clip-path="url(#${id}-c)"><circle class="tm-bite" cx="12" cy="12" r="8"/></g>
+    </g>
+    <g class="tm-rays" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">${rays}</g></svg>`;
+  el.addEventListener('click', () => setTheme(effectiveTheme() === 'dark' ? 'light' : 'dark'));
+  return el;
+}
+/* light rises from the bottom, dark falls from the top; the icon morphs above it */
+function setTheme(t){
+  const apply = () => { root.dataset.theme = t; store.set('theme', t); syncTheme(); };
+  if (!document.startViewTransition || reduce.matches || vt) { apply(); return; }
+  root.dataset.vt = 'theme';
+  const t2 = document.startViewTransition(apply);
+  t2.ready.catch(() => {});  /* a skipped transition (hidden tab, interrupted) still applies the theme */
+  t2.finished.finally(() => { if (root.dataset.vt === 'theme') delete root.dataset.vt; }).catch(() => {});
+}
+const saved = store.get('theme'); if (saved === 'light' || saved === 'dark') root.dataset.theme = saved;
+syncTheme(); $$('.theme-slot').forEach(s => s.replaceWith(themeToggle()));
+/* top bar on scroll: hide while moving down past the first screenful of chrome, show on any move up, always show
+   near the top. Small jitters (trackpad settle, iOS bounce) are ignored so the bar does not flicker */
+{
+  let lastY = scrollY, idle = 0;
+  const bars = () => $$('.top');
+  const busy = () => bars().some(b => b.matches(':hover, :focus-within'));
+  /* after two quiet seconds the bar tucks away, unless it is in use or the page is at its top */
+  const rest = () => { clearTimeout(idle); idle = setTimeout(() => { if (scrollY > 80 && !busy()) bars().forEach(b => b.classList.add('is-hidden')); else if (busy()) rest(); }, 2000); };
+  addEventListener('scroll', () => {
+    const y = Math.max(0, scrollY), d = y - lastY;
+    bars().forEach(b => b.classList.toggle('is-floating', y > 8));
+    if (y < 80) { clearTimeout(idle); bars().forEach(b => b.classList.remove('is-hidden')); lastY = y; return; }
+    if (Math.abs(d) < 6) return;
+    bars().forEach(b => b.classList.toggle('is-hidden', d > 0));
+    if (d < 0) rest();
+    lastY = y;
+  }, { passive:true });
+  document.addEventListener('pointerleave', e => { if (e.target.closest && e.target.closest('.top')) rest(); }, true);
+  document.addEventListener('focusout', e => { if (e.target.closest && e.target.closest('.top')) rest(); });
+}
+lightQ.addEventListener('change', syncTheme); syncTheme();
+new MutationObserver(syncTheme).observe(root, { attributes:true, attributeFilter:['data-theme'] });
+
+/* ---------- hero ---------- */
+root.dataset.hero = store.get('hero') === 'name' ? 'name' : 'claim';
+const nameEl = $('#name');
+function buildName(){
+  const txt = 'Nuwan Withanage'; const chars = [...txt].filter(c => c !== ' ').length; const mid = (chars - 1) / 2; let i = 0;
+  nameEl.innerHTML = txt.split(' ').map(w => `<span class="w" aria-hidden="true">${[...w].map(c => { const k = i++; return `<span class="ch" style="--i:${k};--dx:${((k - mid) * 0.16).toFixed(3)}">${c}</span>`; }).join('')}</span>`).join(' ');
+}
+function replayName(){ nameEl.classList.remove('intro', 'intro-skip'); void nameEl.offsetWidth; nameEl.classList.add('intro'); }
+buildName();
+$('.hero').addEventListener('pointerdown', () => nameEl.classList.add('intro-skip'), { once:true });
+$$('.seg [data-hero]').forEach(b => { b.setAttribute('aria-pressed', String(b.dataset.hero === root.dataset.hero)); b.addEventListener('click', () => {
+  root.dataset.hero = b.dataset.hero; store.set('hero', b.dataset.hero);
+  $$('.seg [data-hero]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); replayName();
+}); });
+
+/* ---------- project cards ---------- */
+const colours = (p) => `--pc:var(${p.pc});--pi:var(${p.pc}-ink)`;
+/* a project's cover: its real image when there is one, otherwise the drawn placeholder */
+const videoEl = (p) => `<video data-for="${p.slug}" muted loop playsinline preload="metadata" poster="${p.video.poster}" width="${p.video.w}" height="${p.video.h}" aria-hidden="true"><source src="${p.video.src}" type="video/mp4"></video>`;
+/* films: one <video> per project lives in its card; the project page borrows it, so playback never restarts */
+const cover = (p, eager) => p.video
+  ? `<div class="art on art-video" style="--media-bg:${p.mediaBg || 'transparent'}">${eager ? '' : videoEl(p)}</div>`
+  : `<div class="art on${p.photo ? ' photo' : p.img && !eager ? ' pan' : ''}"${p.photo ? ` style="--img-pos:${p.imgPos || '50% 50%'}"` : ''}>${p.img ? `<img src="${p.img}" width="${p.imgSize[0]}" height="${p.imgSize[1]}" alt="" decoding="async"${eager ? '' : ' loading="lazy"'}>` : ART[p.art]}</div>`;
+/* the card shows its film slightly zoomed and nudged down (--film-zoom, --film-shift); the hero shows it whole.
+   A moved element gets no CSS transition of its own, so the change is eased by hand from where it was.
+   The start is written in relative units, so it means the same thing at card size and at hero size. */
+const CARD_FILM = 'translateY(var(--film-shift)) scale(var(--film-zoom))';
+function settleFrom(v, from, dur){
+  v.style.transition = 'none';
+  v.style.transform = from;
+  void v.offsetWidth;
+  v.style.transition = `transform ${dur} var(--ease-move)`;
+  v.style.transform = '';
+  setTimeout(() => { v.style.transition = ''; }, 1200);
+}
+function adoptVideo(p){
+  const v = p.video && $(`video[data-for="${p.slug}"]`), holder = $('#lead .art-video');
+  if (!v || !holder) return;
+  holder.appendChild(v);
+  settleFrom(v, CARD_FILM, 'var(--dur-page)');
+  if (!reduce.matches) v.play().catch(() => {});
+}
+function returnVideos(){
+  $$('video[data-for]').forEach(v => {
+    const home = $(`.card[data-slug="${v.dataset.for}"] .art-video`);
+    if (home && v.parentElement !== home) { home.appendChild(v); settleFrom(v, 'none', 'var(--dur-close)'); }
+  });
+}
+$('#cards').innerHTML = P.map(p => `<${p.closed ? 'div class="card is-closed"' : `a class="card" href="#work-${p.slug}"`} data-slug="${p.slug}" style="${colours(p)}"${p.closed ? '' : ` aria-label="${p.n} ${esc(p.title)}. ${esc(p.cardLine)}"`}>
+  <span class="card-bg" aria-hidden="true"></span>
+  <figure class="media card-media"${p.soon ? ` style="--soon-fade:${p.soonFade || .42};--soon-blur:${p.soonBlur || 0}px"` : ''}>${cover(p)}${p.soon ? '<div class="soon-over"><span class="label soon-pill"><span class="dot" aria-hidden="true"></span>Showcase in progress</span></div>' : ''}</figure>
+  <span class="card-foot"><span class="card-title">${esc(p.title)}${p.closed ? '' : '<span class="go" aria-hidden="true">→</span>'}</span><span class="card-outcome">${p.cardLineShort ? `<span class="cl-long">${esc(p.cardLine)}</span><span class="cl-short">${esc(p.cardLineShort)}</span>` : esc(p.cardLine)}</span></span>
+</${p.closed ? 'div' : 'a'}>`).join('');
+const rows = $$('.card');
+/* cards come alive only on screen: films play while visible and pause when scrolled away */
+const io = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => {
+  const on = e.isIntersecting && !reduce.matches;
+  e.target.classList.toggle('playing', on);
+  const v = e.target.querySelector('video');
+  if (v) on ? v.play().catch(() => {}) : v.pause();
+}), { threshold:.35 }) : null;
+rows.forEach(c => io && io.observe(c));
+/* a card line takes a second line only when it really wraps, and then every card in that row keeps the same
+   room so the titles stay level; rows whose lines all fit keep the normal space under the text */
+function levelCardLines(){
+  const outs = rows.map(c => c.querySelector('.card-outcome'));
+  rows.forEach(c => c.style.removeProperty('--row-lines'));
+  const byRow = new Map();
+  rows.forEach((c, i) => {
+    const o = outs[i], lh = parseFloat(getComputedStyle(o).lineHeight) || 24;
+    const n = Math.max(1, Math.round(o.getBoundingClientRect().height / lh));
+    const top = Math.round(c.getBoundingClientRect().top);
+    byRow.set(top, Math.max(byRow.get(top) || 1, n));
+    o.dataset.row = top;
+  });
+  rows.forEach((c, i) => { const n = byRow.get(+outs[i].dataset.row); if (n > 1) c.style.setProperty('--row-lines', n); });
+}
+levelCardLines();
+document.fonts && document.fonts.ready.then(levelCardLines);
+/* the cards keep their shape, so re-levelling never resizes the grid it is watching */
+if ('ResizeObserver' in window) new ResizeObserver(levelCardLines).observe($('#cards'));
+/* hover scroll: how far each screen can travel inside its film, and how long that takes at a steady 45px a second */
+const PAN_SPEED = 45;
+function measurePan(fig){
+  const img = fig.querySelector('.pan img'); if (!img || !img.naturalWidth) return;
+  const h = img.clientWidth * img.naturalHeight / img.naturalWidth, travel = Math.max(0, h - fig.clientHeight);
+  /* a share of the image's height, not pixels, so a resize can never push it past its bottom edge */
+  fig.style.setProperty('--pan', (h ? -travel / h * 100 : 0).toFixed(3) + '%');
+  fig.style.setProperty('--pan-dur', Math.max(1.2, travel / PAN_SPEED).toFixed(2) + 's');
+}
+const panRO = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e => measurePan(e.target))) : null;
+$$('.card-media').forEach(fig => {
+  const img = fig.querySelector('.pan img'); if (!img) return;
+  img.complete ? measurePan(fig) : img.addEventListener('load', () => measurePan(fig), { once:true });
+  panRO && panRO.observe(fig);
+});
+
+/* ---------- project page ---------- */
+function renderProject(p){
+  /* chapters: new ones carry a heading and body; older placeholder frames carry a single line */
+  const chapters = p.frames.map(f => ({
+    title:f.title, shot:f.shot, media:f.media,
+    state:f.state || (f.line && f.line.state),
+    heading:f.heading || (f.line && f.line.text), body:f.body || [], rows:f.rows, points:f.points, closing:f.closing,
+    layout:f.layout, textFirst:f.textFirst, stack:f.stack, wide:f.wide, natural:f.natural, loop:f.loop, details:f.details, detailsHalf:f.detailsHalf, pair:f.pair, video:f.video }));
+  const tag = (s) => s === 'todo' ? '<span class="todo">TODO</span>' : s === 'draft' ? '<span class="todo draft">Draft</span>' : '';
+  const figure = (c) => c.video
+    ? `<figure class="media shot clip" style="--shot-bg:${c.video.bg}"><video src="${c.video.src}" poster="${c.video.poster}"${c.video.at ? ` data-at="${c.video.at}"` : ''} width="${c.video.w}" height="${c.video.h}" muted loop playsinline preload="metadata" aria-label="${esc(c.video.alt)}"></video></figure>`
+    : c.shot
+    ? `<figure class="media shot${c.layout === 'side' || (c.wide && c.natural !== false) ? ' natural' : ''}${c.loop ? ' loop' : ''}${c.shot.fit ? ' fit' : ''}"${c.shot.bg || p.shotBg ? ` style="--shot-bg:${c.shot.bg || p.shotBg}"` : ''}><img src="${c.shot.src}" width="${c.shot.w}" height="${c.shot.h}" alt="${esc(c.shot.alt)}" loading="lazy" decoding="async"></figure>`
+    : c.media ? `<figure class="media">${c.media}</figure>` : '';
+  /* close-ups under a wide screen: the details where the type and spacing show, near their real size */
+  const detailsHtml = (ds, cls = '') => `
+        <div class="ch-details${cls ? ' ' + cls : ''}" style="--cols:${/\bhalf\b/.test(cls) ? 'repeat(2, minmax(0,1fr))' : ds.map(d => `minmax(0,${(d.w / d.h).toFixed(3)}fr)`).join(' ')}">${ds.map(d => `
+          <figure class="detail"><div class="media shot natural"${d.pos ? ` style="--pos:${d.pos}"` : ''}><img${d.fade ? ` class="fade-${d.fade}"` : ''} src="${d.src}" width="${d.w}" height="${d.h}" alt="${esc(d.alt)}" loading="lazy" decoding="async"></div><figcaption>${esc(d.cap)}</figcaption></figure>`).join('')}
+        </div>`;
+  /* assumed → found: what the team believed beside what discovery showed */
+  const flipHtml = (rows) => `
+        <div class="flip">
+          <div class="flip-head" aria-hidden="true"><span>We assumed</span><span></span><span>We found</span></div>
+          <ol class="flip-rows">${rows.map(([a, b], i) => `
+            <li class="flip-row" style="--i:${i}">
+              <p class="flip-a"><span class="flip-k">We assumed</span>${esc(a)}</p>
+              <span class="flip-arrow" aria-hidden="true">→</span>
+              <p class="flip-b"><span class="flip-k">We found</span>${esc(b)}</p>
+            </li>`).join('')}
+          </ol>
+        </div>`;
+  const chapterHtml = chapters.map((c, k) => `
+      <section class="chapter${figure(c) || c.pair ? '' : ' no-media'}${c.layout === 'side' ? ' ch-side' : ''}${c.wide ? ' ch-wide' : ''}${c.textFirst ? ' ch-textfirst' : ''}">
+        ${c.textFirst ? '' : `${c.pair ? detailsHtml(c.pair, 'ch-pair') : ''}${figure(c)}${c.details ? detailsHtml(c.details, c.detailsHalf ? 'half' : '') : ''}`}
+        <div class="ch-text">
+          <h2 class="ch-heading"><span class="ch-num">${String(k + (p.noCase ? 1 : 2)).padStart(2, '0')}</span>${esc(c.heading)}${c.state === 'todo' ? ' ' + tag('todo') : ''}</h2>
+          ${c.body.map(t => `<p>${esc(t)}</p>`).join('')}
+          ${c.points ? `<ul class="ch-points">${c.points.map(t => `<li>${typeof t === 'string' ? esc(t) : `<span><span class="n">${esc(t.n)}</span> ${esc(t.t)}</span>`}</li>`).join('')}</ul>` : ''}
+        </div>${c.textFirst ? figure(c) : ''}${c.stack ? c.stack.map(s => figure({ shot:s, wide:true, natural:false })).join('') : ''}${c.rows ? flipHtml(c.rows) : ''}
+      </section>${c.closing ? `
+      <section class="chapter no-media">
+        <div class="ch-text">
+          <h2 class="ch-heading"><span class="ch-num">${String(k + (p.noCase ? 2 : 3)).padStart(2, '0')}</span>Learnings</h2>
+          <p class="ch-lesson">${c.closing.map(t => `<span>${esc(t)}</span>`).join(' ')}</p>
+        </div>
+      </section>` : ''}`).join('');
+  /* the invitation that closes a case study: what the full story holds, and a way to ask for it */
+  const moreHtml = (m) => `
+      <section class="p-more" aria-labelledby="more-h">
+        <div class="pm-head">
+          <span class="label">Not shown here</span>
+          <h2 class="pm-title" id="more-h">${esc(m.heading)}</h2>
+          <p>${esc(m.lead)}</p>
+        </div>
+        <ol class="pm-list">${m.items.map((t, i) => `
+          <li><span class="pm-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span><span><b>${esc(t.t)}</b> ${esc(t.d)}</span></li>`).join('')}
+        </ol>
+        <p class="pm-end">${esc(m.end)} <a href="#contact" data-contact>Let’s talk <span class="arr" aria-hidden="true">→</span></a></p>
+      </section>`;
+  const quote = p.quote ? `
+      <section class="chapter no-media">
+        <div class="ch-text">
+          <span class="label ch-label">In their words <span class="todo">Pending permission</span></span>
+          <blockquote class="ch-quote">“${esc(p.quote.text)}”</blockquote>
+          <p>${esc(p.quote.by)}</p>
+        </div>
+      </section>` : '';
+  $('#project-body').innerHTML = `
+    <header class="wrap page-bar top"><div class="bar">
+      <button class="back" type="button" data-back><span class="ba" aria-hidden="true">←</span> Back</button>
+      <div class="theme-slot"></div>
+    </div></header>
+    <article class="wrap story">
+      <div class="col"><header class="p-head">
+        ${p.headline ? `<span class="label p-eyebrow">${esc(p.title)}</span>` : ''}
+        <h1 class="p-title${p.headline ? ' thesis' : ''}">${esc(p.headline || p.title)}</h1>
+        ${p.outcome ? `<p class="p-outcome">${p.outcome.map(o => `<span class="o">${o.n ? `<span class="n">${esc(o.n)}</span> ` : ''}${esc(o.t)}</span>`).join(' <span class="sep" aria-hidden="true">·</span> ')}</p>` : ''}
+        ${p.tags ? `<ul class="p-tags" aria-label="Focus">${p.tags.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}
+      </header></div>
+      <figure class="media hero-film" id="lead">${p.img
+        ? `<div class="art on${p.photo ? ' photo' : ''}"${p.photo ? ` style="--img-pos:${p.imgPos || '50% 50%'}"` : ''}><img src="${p.img}" width="${p.imgSize[0]}" height="${p.imgSize[1]}" alt="${esc(p.imgAlt || p.title)}" decoding="async"></div>`
+        : p.video ? cover(p, true)
+        : p.art === 'soon' ? cover(p, true) : `${cover(p, true)}<span class="todo tag">TODO · Lead film</span>`}</figure>${p.heroDetails ? detailsHtml(p.heroDetails, 'hero-details') : ''}
+      <div class="col">
+      ${p.noCase ? '' : `<section class="p-case" aria-labelledby="case-h"><h2 class="ch-heading" id="case-h"><span class="ch-num">01</span>${p.caseTitle || 'The bet'}</h2><p>${line(p.businessCase || T('The business problem this project answered, in two or three lines.'))}</p></section>`}
+      ${chapterHtml}${quote}${p.more ? moreHtml(p.more) : ''}
+      </div>
+    </article>`;
+  $('#project-body .theme-slot').replaceWith(themeToggle()); syncTheme();
+  adoptVideo(p);
+  startHeroLoop();
+  startShotLoops();
+  startClips();
+  document.title = `${p.title} · Nuwan Withanage`;
+}
+
+/* ---------- routing + zoom transition ---------- */
+const views = { home:$('#view-home'), project:$('#view-project'), about:$('#view-about') };
+Object.values(views).forEach(v => v.tabIndex = -1);
+/* the page restores scroll itself inside the transition; the browser doing it first causes a visible jump */
+try { history.scrollRestoration = 'manual'; } catch(e){}
+let viaKeyboard = false;
+addEventListener('keydown', () => { viaKeyboard = true; }, true);
+addEventListener('pointerdown', () => { viaKeyboard = false; }, true);
+let current = { type:'home' }, homeY = 0, internal = false;
+const keyOf = (v) => v.type === 'project' ? 'work-' + v.p.slug : v.type;
+function parse(){
+  const h = decodeURIComponent(location.hash.slice(1));
+  /* the About page has no way in since the bio moved to the top of Home: its address shows Home */
+  if (h === 'about') return { type:'home' };
+  const p = OPEN.find(x => 'work-' + x.slug === h); if (p) return { type:'project', p };
+  return { type:'home' };
+}
+function visible(el){ if (!el || !el.isConnected) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.bottom > 0 && r.top < innerHeight; }
+/* the one shared element: the card's film becomes the hero image (About: the portrait).
+   The card itself is not shared; it dissolves with the home page. */
+const cardOf = (v) => rows.find(r => r.dataset.slug === v.p.slug);
+function homeAnchor(v){
+  if (v.type === 'about') return [$('#teaser-portrait')];
+  return v.type === 'project' ? [cardOf(v).querySelector('.card-media')] : null;
+}
+function pageAnchor(v){ return v.type === 'project' ? [$('#lead')] : v.type === 'about' ? [$('#about-portrait')] : null; }
+/* what the whole page shrinks into when the hero is scrolled out of view */
+function homeTarget(v){ return v.type === 'about' ? $('#teaser-portrait') : v.type === 'project' ? cardOf(v) : null; }
+/* a scrolled screen keeps its place when it changes size (card ↔ hero), then glides back to the top: no jump.
+   The offset is measured as a share of the frame's height, so it means the same thing at any size. */
+function scrollShare(fig){ const img = fig && fig.querySelector('img'); return img ? new DOMMatrix(getComputedStyle(img).transform).m42 / fig.clientHeight : 0; }
+function carryScroll(fig, share, dur){
+  const img = fig && fig.querySelector('img'); if (!img || !share) return;
+  img.style.transition = 'none';
+  img.style.transform = `translateY(${(share * fig.clientHeight).toFixed(1)}px)`;
+  void img.offsetWidth;  /* commit the starting point, then glide from it straight away */
+  img.style.transition = `transform ${dur} var(--ease-move)`;
+  img.style.transform = 'translateY(0)';
+  /* hand the image back to its stylesheet afterwards, even if transitionend never fires */
+  const release = () => { img.style.transition = ''; img.style.transform = ''; };
+  img.addEventListener('transitionend', release, { once:true });
+  setTimeout(release, 1200);
+}
+/* the hero reads itself: hold at the top, scroll slowly to the bottom, hold, come back up a little quicker, repeat.
+   It starts once the zoom has landed, pauses while the pointer rests on it, and stays still for reduced motion. */
+let heroLoop = null;
+function startHeroLoop(){
+  if (heroLoop) { heroLoop.cancel(); heroLoop = null; }
+  const fig = $('#lead'), img = fig && fig.querySelector('img');
+  if (!img || reduce.matches) return;
+  const begin = () => {
+    const travel = img.clientHeight - fig.clientHeight; if (travel < 8) return;
+    const SPEED = 28, HOLD = 1400, DOWN = travel / SPEED * 1000, UP = DOWN * 0.6, T = 2 * HOLD + DOWN + UP;
+    /* written as a share of the image's own height: frame and image keep their proportions at every width,
+       so the loop always stops exactly at the bottom, even if the window is resized while it runs */
+    const ease = 'cubic-bezier(0.45, 0, 0.55, 1)', end = `translateY(${(-travel / img.clientHeight * 100).toFixed(3)}%)`;
+    heroLoop = img.animate([
+      { offset:0, transform:'translateY(0)' },
+      { offset:HOLD / T, transform:'translateY(0)', easing:ease },
+      { offset:(HOLD + DOWN) / T, transform:end },
+      { offset:(2 * HOLD + DOWN) / T, transform:end, easing:ease },
+      { offset:1, transform:'translateY(0)' },
+    ], { duration:T, iterations:Infinity, delay:900 });
+    fig.onpointerenter = () => heroLoop && heroLoop.pause();
+    fig.onpointerleave = () => heroLoop && heroLoop.play();
+  };
+  img.complete && img.naturalWidth ? begin() : img.addEventListener('load', begin, { once:true });
+}
+/* the same slow read on a big chapter screen marked loop: down, hold, back up a little quicker, repeat.
+   It plays only while the screen is on view, pauses under the pointer, and stays still for reduced motion */
+function startShotLoops(){
+  if (reduce.matches || !('IntersectionObserver' in window)) return;
+  $$('#project-body .media.loop').forEach(fig => {
+    const img = fig.querySelector('img'); if (!img) return;
+    const begin = () => {
+      const travel = img.clientHeight - fig.clientHeight; if (travel < 8) return;
+      const SPEED = 28, HOLD = 1400, DOWN = travel / SPEED * 1000, UP = DOWN * 0.6, T = 2 * HOLD + DOWN + UP;
+      const ease = 'cubic-bezier(0.45, 0, 0.55, 1)', end = `translateY(${(-travel / img.clientHeight * 100).toFixed(3)}%)`;
+      const run = img.animate([
+        { offset:0, transform:'translateY(0)' },
+        { offset:HOLD / T, transform:'translateY(0)', easing:ease },
+        { offset:(HOLD + DOWN) / T, transform:end },
+        { offset:(2 * HOLD + DOWN) / T, transform:end, easing:ease },
+        { offset:1, transform:'translateY(0)' },
+      ], { duration:T, iterations:Infinity });
+      run.pause();
+      let seen = false, over = false;
+      const sync = () => (seen && !over) ? run.play() : run.pause();
+      const watch = new IntersectionObserver(es => { seen = es[es.length - 1].isIntersecting; sync(); }, { threshold:.4 });
+      watch.observe(fig);
+      fig.onpointerenter = () => { over = true; sync(); };
+      fig.onpointerleave = () => { over = false; sync(); };
+    };
+    img.complete && img.naturalWidth ? begin() : img.addEventListener('load', begin, { once:true });
+  });
+}
+/* films in a chapter play while they are on view and rest on their poster otherwise; reduced motion keeps the poster */
+function startClips(){
+  if (reduce.matches || !('IntersectionObserver' in window)) return;
+  $$('#project-body .media.clip video').forEach(v => {
+    /* a film whose poster is a later, fuller frame starts there, so the poster and the first frame played match */
+    if (v.dataset.at) v.addEventListener('loadedmetadata', () => { v.currentTime = +v.dataset.at; }, { once:true });
+    const watch = new IntersectionObserver(es => es[es.length - 1].isIntersecting ? v.play().catch(() => {}) : v.pause(), { threshold:.4 });
+    watch.observe(v);
+  });
+}
+/* where the whole page should shrink to when there is no film on screen to fly */
+function shrinkTo(el, radius){
+  const r = el.getBoundingClientRect(), s = r.width / innerWidth;
+  const set = (k, v) => root.style.setProperty(k, v);
+  set('--vt-s', s.toFixed(4));
+  set('--vt-tx', (r.left + r.width / 2 - innerWidth / 2).toFixed(1) + 'px');
+  set('--vt-ty', (r.top + r.height / 2 - innerHeight / 2).toFixed(1) + 'px');
+  set('--vt-r', (radius / s).toFixed(1) + 'px');
+}
+const NAMES = ['stage'];
+function name(els){ els.forEach((el, i) => el.style.viewTransitionName = NAMES[i]); }
+function clearNames(){ $$('[style*="view-transition-name"]').forEach(el => el.style.removeProperty('view-transition-name')); }
+function show(v){
+  /* the intro plays once per visit; without this, coming back home would replay it */
+  $$('.reveal').forEach(e => e.classList.remove('reveal'));
+  nameEl.classList.remove('intro');
+  Object.entries(views).forEach(([k, el]) => el.hidden = k !== v.type);
+  returnVideos();  /* after the home page is shown, so the film can ease back to its card size */
+  if (v.type !== 'project' && heroLoop) { heroLoop.cancel(); heroLoop = null; }
+  if (v.type === 'project') renderProject(v.p);
+  else document.title = v.type === 'about' ? 'About · Nuwan Withanage' : 'Nuwan Withanage Portfolio';
+  rows.forEach(r => r.classList.toggle('is-selected', v.type === 'home' && current.type === 'project' && r.dataset.slug === current.p.slug));
+  rows.forEach(r => r.toggleAttribute('aria-current', r.classList.contains('is-selected')));
+}
+let vt = null;
+function go(to){
+  const from = current;
+  /* interrupted mid-flight: finish the running one instantly, then start from where it landed */
+  if (vt) { const prev = vt; vt = null; prev.skipTransition(); prev.updateCallbackDone.catch(() => {}).finally(() => go(to)); return; }
+  if (keyOf(from) === keyOf(to)) return;
+  clearNames();
+  if (from.type === 'home') homeY = scrollY;
+
+  /* pick the choreography before anything moves */
+  let mode = 'fade', src = null, share = 0;
+  if (from.type === 'home' && to.type !== 'home') { const a = homeAnchor(to); if (a && visible(a[0])) { src = a; mode = 'open'; share = scrollShare(a[0]); } }
+  else if (from.type !== 'home' && to.type === 'home') { const a = pageAnchor(from); if (a && visible(a[0])) { src = a; mode = 'close'; share = scrollShare(a[0]); } else mode = 'close-far'; }
+  else if (from.type === 'project' && to.type === 'project') { const a = pageAnchor(from); if (a && visible(a[0])) src = a; mode = 'swap'; }
+
+  const update = () => {
+    clearNames();
+    show(to);
+    if (to.type === 'home') {
+      scrollTo(0, homeY);
+      const a = homeAnchor(from), target = homeTarget(from);
+      if (mode === 'close') a && visible(a[0]) ? (name(a), carryScroll(a[0], share, 'var(--dur-close)')) : (root.dataset.vt = 'fade');
+      if (mode === 'close-far') target && visible(target) ? shrinkTo(target, from.type === 'project' ? 16 : 6) : (root.dataset.vt = 'fade');
+    } else {
+      scrollTo(0, 0);
+      if (src) name(pageAnchor(to));
+      if (mode === 'open') carryScroll($('#lead'), share, 'var(--dur-page)');
+    }
+    current = to;
+    /* keyboard users land on Back (or the card they left); pointer users get focus on the page itself, with no ring */
+    const f = !viaKeyboard ? views[to.type] : to.type === 'home' ? rows.find(r => r.classList.contains('is-selected')) : views[to.type].querySelector('[data-back]');
+    if (f) f.focus({ preventScroll:true });
+  };
+
+  if (document.startViewTransition && !reduce.matches) {
+    root.dataset.vt = mode;
+    if (src) name(src);
+    const t = vt = document.startViewTransition(update);
+    t.ready.catch(() => {});  /* a skipped transition (hidden tab, interrupted) still runs the update */
+    t.finished.finally(() => {
+      if (vt !== t) return;
+      vt = null; clearNames(); delete root.dataset.vt;
+      ['--vt-s', '--vt-tx', '--vt-ty', '--vt-r'].forEach(k => root.style.removeProperty(k));
+    }).catch(() => {});
+  } else {
+    const app = $('#app'); app.classList.add('fading');
+    setTimeout(() => { update(); requestAnimationFrame(() => app.classList.remove('fading')); }, reduce.matches ? 75 : 125);
+  }
+}
+function back(){
+  if (internal) { history.back(); return; }
+  try { history.pushState(null, '', location.pathname + location.search); go({ type:'home' }); }
+  catch(e){ location.hash = 'home'; }
+}
+addEventListener('hashchange', () => {
+  const to = parse();
+  if (to.type !== 'home' && current.type === 'home') internal = true;
+  if (to.type === 'home') internal = false;
+  go(to);
+});
+/* switching between projects replaces the history entry, so Back always returns home */
+function swap(p){
+  try { history.replaceState(null, '', '#work-' + p.slug); } catch(e){ location.hash = 'work-' + p.slug; return; }
+  go({ type:'project', p });
+}
+document.addEventListener('click', e => {
+  if (e.target.closest('[data-contact]')) {
+    e.preventDefault(); back();
+    setTimeout(() => { const c = $('#contact'); if (c) c.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', block:'start' }); }, 700);
+    return;
+  }
+  if (e.target.closest('[data-back]')) { back(); return; }
+});
+document.addEventListener('keydown', e => {
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  if (e.key === 'Escape') { if (current.type !== 'home') { e.preventDefault(); back(); } return; }
+  nameEl.classList.add('intro-skip');
+  const p = OPEN.find(x => x.key === e.key); if (!p) return;
+  if (current.type === 'home') location.hash = 'work-' + p.slug;
+  else if (current.type === 'project') swap(p);
+});
+const first = parse();
+if (first.type !== 'home') { show(first); current = first; }
+
+/* ---------- copy email ---------- */
+const copyBtn = $('#copy'), emailEl = $('#email'); let copyT;
+copyBtn.addEventListener('click', async () => {
+  const done = () => { copyBtn.classList.add('is-done'); $('#copy-live').textContent = 'Email copied'; clearTimeout(copyT); copyT = setTimeout(() => { copyBtn.classList.remove('is-done'); $('#copy-live').textContent = ''; }, 1600); };
+  try { await navigator.clipboard.writeText(emailEl.textContent.trim()); done(); }
+  catch(e){
+    /* inside a frame the clipboard API can be refused; the older copy command still works there from a click */
+    const r = document.createRange(); r.selectNodeContents(emailEl); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r);
+    let ok = false; try { ok = document.execCommand('copy'); } catch(_){}
+    if (ok) { sel.removeAllRanges(); done(); } else $('#copy-live').textContent = 'Email selected, press Command C to copy';
+  }
+});
+
+/* ---------- local time ---------- */
+/* Berlin time in the contact head, so a reader in another zone knows when a reply is likely. Ticks on the minute */
+const clockEl = $('#clock');
+if (clockEl) {
+  const fmt = new Intl.DateTimeFormat('en-GB', { timeZone:'Europe/Berlin', hour:'2-digit', minute:'2-digit', timeZoneName:'short' });
+  const tick = () => {
+    const parts = fmt.formatToParts(new Date()), get = (t) => (parts.find(p => p.type === t) || {}).value || '';
+    clockEl.textContent = `Berlin ${get('hour')}:${get('minute')} ${get('timeZoneName')}`;
+    setTimeout(tick, 60000 - Date.now() % 60000 + 50);
+  };
+  tick();
+}
+
+})();
+</script>

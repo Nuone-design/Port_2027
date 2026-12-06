@@ -1,0 +1,52 @@
+---
+import Base from '../layouts/Base.astro';
+import { site, home, inline } from '../lib/content';
+---
+<Base title={`${site.name}, ${site.role}`} description={home.heroLine}>
+  <main>
+    <section class="hero wrap" aria-label="Introduction">
+      <div class="grid">
+        <div class="hero-main t-body-sm">
+          <div>
+            <h1 class="name">{site.name}</h1>
+            <p class="role">{site.role}</p>
+          </div>
+          <p class="soft">{home.heroLine}</p>
+          <p class="soft" set:html={inline(home.outsideLine)} />
+        </div>
+      </div>
+    </section>
+  </main>
+</Base>
+
+<style>
+  .hero { padding-block: var(--space-12) var(--space-16); }
+  .hero-main {
+    grid-column: 1 / -1;
+    display: flex; flex-direction: column; gap: var(--space-4);
+    max-width: 70%;
+  }
+  .hero-main > div { margin-bottom: var(--space-4); }
+  .hero-main > p { text-wrap: pretty; }
+  .name {
+    font-family: var(--h3-family); font-size: var(--h3-size); line-height: var(--h3-line-height);
+    letter-spacing: var(--h3-tracking); font-weight: var(--h3-weight);
+  }
+  /* the role reads as a title under the name, not as the first line of the bio */
+  .role {
+    margin-top: var(--space-2);
+    font-family: var(--label-family); font-size: var(--label-size); line-height: var(--label-line-height);
+    letter-spacing: var(--label-tracking); font-weight: var(--label-weight); text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  /* links in the intro stay the colour of the words around them, marked only by a soft underline */
+  .hero-main :global(.link) {
+    color: inherit;
+    text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  }
+
+  @media (max-width: 720px) {
+    .hero { padding-bottom: var(--space-12); }
+    .hero-main { max-width: none; }
+  }
+</style>
