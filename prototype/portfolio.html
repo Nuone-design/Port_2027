@@ -1,6 +1,13 @@
 <meta charset="utf-8">
 <title>Nuwan Withanage Portfolio</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Staff product designer for B2B and enterprise products. Case studies on design systems and product discovery.">
+<meta name="theme-color" content="#0a0a0a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Nuwan Withanage · Staff product designer">
+<meta property="og:description" content="Staff product designer for B2B and enterprise products. Case studies on design systems and product discovery.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0a'/%3E%3Ccircle cx='16' cy='16' r='5' fill='%237bd88f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500&family=Geist+Mono:wght@400;500&display=swap">
@@ -640,42 +647,6 @@ img.fade-right{ -webkit-mask-image:linear-gradient(to right, #000 82%, transpare
   .row:active, .btn:active{ transform:none; }
 }
 
-/* ---------- review layer (not part of the site) ---------- */
-.rv-pill{ position:fixed; z-index:40; right:calc(var(--s4) + env(safe-area-inset-right, 0px)); bottom:calc(var(--s4) + env(safe-area-inset-bottom, 0px));
-  display:inline-flex; align-items:center; gap:var(--s3); height:var(--control); padding:0 var(--s4); border-radius:var(--r-sm);
-  background:var(--btn-bg); color:var(--btn-text); font-size:var(--fs-caption); font-weight:500; transition:background-color var(--dur-hover) var(--ease), transform 120ms var(--ease); }
-.rv-pill:hover{ background:var(--btn-bg-hover); }
-.rv-pill:active{ transform:scale(.97); }
-.rv-pill .c{ font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); opacity:.7; }
-.rv{ position:fixed; z-index:50; top:0; right:0; bottom:0; width:min(480px, 100%); overflow:auto; overscroll-behavior:contain;
-  background:var(--surface); box-shadow:inset 1px 0 0 var(--hairline);
-  padding:calc(var(--s6) + env(safe-area-inset-top, 0px)) calc(var(--s6) + env(safe-area-inset-right, 0px)) calc(var(--s16) + env(safe-area-inset-bottom, 0px)) var(--s6);
-  transform:translateX(16px); opacity:0; visibility:hidden; transition:transform var(--dur-state) var(--ease), opacity var(--dur-state) var(--ease), visibility 0s linear var(--dur-state); }
-.rv.open{ transform:none; opacity:1; visibility:visible; transition:transform var(--dur-state) var(--ease), opacity var(--dur-state) var(--ease); }
-.rv-head{ display:flex; justify-content:space-between; align-items:flex-start; gap:var(--s4); }
-.rv h2{ font-size:var(--fs-h3); line-height:var(--lh-h3); letter-spacing:var(--ls-h3); font-weight:500; }
-.rv h3{ font-size:var(--fs-body); line-height:var(--lh-body); font-weight:500; }
-.rv section{ padding-top:var(--s8); margin-top:var(--s8); border-top:1px solid var(--hairline); display:flex; flex-direction:column; gap:var(--s4); }
-.rv p, .rv li, .rv td, .rv th{ font-size:var(--fs-caption); line-height:var(--lh-caption); }
-.rv p{ color:var(--text-muted); }
-.rv p strong{ color:var(--text); font-weight:500; }
-.rv ol{ margin:0; padding:0; list-style:none; counter-reset:c; display:flex; flex-direction:column; gap:var(--s6); }
-.rv ol > li{ counter-increment:c; display:grid; grid-template-columns:28px 1fr; column-gap:var(--s2); }
-.rv ol > li::before{ content:counter(c, decimal-leading-zero); font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); color:var(--accent); padding-top:2px; }
-.rv ol > li > div{ display:flex; flex-direction:column; gap:var(--s1); }
-.rv ol > li b{ font-weight:500; color:var(--text); }
-.rv ol > li span{ color:var(--text-muted); }
-.rv .tbl{ overflow-x:auto; }
-.rv table{ width:100%; border-collapse:collapse; }
-.rv th{ text-align:left; font-family:var(--font-mono); font-size:var(--fs-label); letter-spacing:var(--ls-label); text-transform:uppercase; font-weight:400; color:var(--text-muted); padding:0 var(--s3) var(--s2) 0; }
-.rv td{ padding:var(--s2) var(--s3) var(--s2) 0; border-top:1px solid var(--hairline); vertical-align:top; color:var(--text-muted); }
-.rv td:first-child{ color:var(--text); }
-.seg{ display:inline-grid; grid-auto-flow:column; grid-auto-columns:1fr; padding:2px; border-radius:var(--r-md); background:var(--bg); box-shadow:inset 0 0 0 1px var(--hairline); }
-.seg button{ height:40px; padding:0 var(--s4); border-radius:var(--r-sm); font-size:var(--fs-caption); color:var(--text-muted); transition:color var(--dur-hover) var(--ease), background-color var(--dur-hover) var(--ease); }
-.seg button:hover{ color:var(--text); }
-.seg button[aria-pressed="true"]{ background:var(--surface); color:var(--text); box-shadow:inset 0 0 0 1px var(--hairline); }
-.rv-x{ display:grid; place-items:center; width:var(--control); height:var(--control); margin:calc(-1 * var(--s2)) calc(-1 * var(--s2)) 0 0; border-radius:var(--r-sm); color:var(--text-muted); transition:background-color var(--dur-hover) var(--ease), color var(--dur-hover) var(--ease); }
-.rv-x:hover{ background:var(--bg); color:var(--text); }
 </style>
 
 <div id="app">
@@ -792,90 +763,6 @@ img.fade-right{ -webkit-mask-image:linear-gradient(to right, #000 82%, transpare
   <div class="end-space"></div>
 </main>
 </div>
-
-<!-- ================= REVIEW LAYER ================= -->
-<button class="rv-pill" id="rv-open" type="button" aria-expanded="false" aria-controls="rv">Review notes <span class="c">09</span></button>
-<aside class="rv" id="rv" aria-label="Review notes" tabindex="-1">
-  <div class="rv-head">
-    <div style="display:flex;flex-direction:column;gap:var(--s2)">
-      <span class="label">Review layer · not part of the site</span>
-      <h2>A hiring manager's read</h2>
-    </div>
-    <button class="rv-x" id="rv-close" type="button" aria-label="Close review notes"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5l9 9m0-9l-9 9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg></button>
-  </div>
-
-  <section>
-    <h3>The 30-second scan</h3>
-    <p>A staff hiring manager looks for four things: <strong>scope, leverage, judgement and shipped outcomes.</strong> Your hero line answers leverage well. Then the list shows one shipped project, one in progress, one in discovery and one to confirm.</p>
-    <p>The likely read is <strong>"strong positioning, thin evidence."</strong> Fix the evidence before the polish. The motion and type are only worth it if the rows underneath hold up.</p>
-  </section>
-
-  <section>
-    <h3>What I'd push on, ranked by impact</h3>
-    <ol>
-      <li><div><b>Put the €2M decision in the list.</b><span>"De-risked a €2M platform bet before any code was written" is the most senior claim on the page, and no project carries it. If it is the Digital sales room, title the row by the decision. Stopping or reshaping a bet is staff work. "Discovery and validation" reads as unfinished.</span></div></li>
-      <li><div><b>Status should show the outcome, not the phase.</b><span>"In progress" and "Discovery" tell a reader what isn't done. Use outcomes you can stand behind, such as "Shipped", "Piloting" or "Stopped before build".</span></div></li>
-      <li><div><b>Earn the fourth slot or cut it.</b><span>Every designer has an AI project in 2026. Keep "Built with AI" only if it changed how a team ships, with evidence. Three strong rows beat four uneven ones.</span></div></li>
-      <li><div><b>Lead with the claim, not the name.</b><span>The reader already has your name from the application. The intro now reads as one calm paragraph at one size (15/24, as in the reference): name, role, then the claim. Compare below.</span></div></li>
-      <li><div><b>Each frame line should be a decision, not a caption.</b><span>"The product card" is a caption. "Cut the product card from 13 elements to 7 so buyers compare faster" is judgement. I also added Role, Team and Outcome to each opening frame, because that is the first thing a reviewer looks for.</span></div></li>
-      <li><div><b>Tighten the proof line.</b><span>Three claims compete. "Turned demo reviews into a team process" is the vaguest: give it a result or cut it. "Rebuilt the design system in five weeks" needs scope: components, teams or products.</span></div></li>
-      <li><div><b>Say where you are and what you want next.</b><span>There is no location, availability or target role anywhere, and you removed the line from the intro. Recruiters look for this first, so make sure LinkedIn and the resume carry it.</span></div></li>
-      <li><div><b>Surface the podcast and mentoring on Home.</b><span>Influence beyond your own team is a staff signal. It was only on the About page. The intro now says it in one line.</span></div></li>
-      <li><div><b>Colour cards only work with real films inside.</b><span>The cards are the one loud moment on a quiet site, so everything around them stays plain. But a coloured card around a placeholder is an empty poster. If a project has no strong film or still, it doesn't get a card. Each project now owns one colour, carried into its opening frame.</span></div></li>
-    </ol>
-  </section>
-
-  <section>
-    <h3>Hero direction</h3>
-    <div class="seg" role="group" aria-label="Hero direction">
-      <button type="button" data-hero="claim" aria-pressed="true">Claim first (recommended)</button>
-      <button type="button" data-hero="name" aria-pressed="false">Name first (brief)</button>
-    </div>
-  </section>
-
-  <section>
-    <h3>Taken from the reference</h3>
-    <div class="tbl"><table>
-      <thead><tr><th>Detail</th><th>Reference</th><th>Here</th></tr></thead>
-      <tbody>
-        <tr><td>Press feedback</td><td>Buttons scale 0.97, tiles 0.99</td><td>Same on buttons, cards and the portrait</td></tr>
-        <tr><td>Shared-element transition</td><td>Cover grows, 650ms, ease (0.22, 1, 0.36, 1); page fades out 300ms, in 450ms</td><td>600ms on the same curve; page out 250ms, in 400ms</td></tr>
-        <tr><td>Project cards (Shopify)</td><td>Saturated colour per project, tilted film inside, title set huge behind it</td><td>Bold colours per project, film kept straight, no big title behind it; the film lifts on hover and drifts while on screen</td></tr>
-        <tr><td>Esc to return</td><td>"Press Esc to return home"</td><td>Esc works but isn't shown, at your request; Back stays as plain text</td></tr>
-        <tr><td>Keyboard shortcuts</td><td>A key per tile</td><td>1 to 4 open projects</td></tr>
-        <tr><td>Quiet underlines</td><td>Underline at low contrast, full on hover, 3px offset</td><td>Inline links</td></tr>
-        <tr><td>Theme switch</td><td>Segmented control, sliding thumb, circular reveal</td><td>Our own: one button whose icon morphs moon to sun; light rises from below like dawn, dark falls from above like dusk</td></tr>
-        <tr><td>Hit areas</td><td>Invisible padding around small controls</td><td>Theme toggle, Back</td></tr>
-        <tr><td>Dotted rules</td><td>3px dash on a 9px period</td><td>Between sections only; rows keep solid hairlines</td></tr>
-        <tr><td>Two-tone identity</td><td>Name in ink, role in muted</td><td>Hero</td></tr>
-      </tbody>
-    </table></div>
-    <p><strong>Left out on purpose:</strong> highlight markers (Spryker stays plain text, at your call), glass and shadows (your brief rules them out), the system font (Geist is the brand), and the 560px single column. B2B screens need the width of two cards side by side.</p>
-  </section>
-
-  <section>
-    <h3>Conflicts in the brief, and what I did</h3>
-    <div class="tbl"><table>
-      <tbody>
-        <tr><td>Cards replace the index rows</td><td>Your new direction. The two-digit number, category and status stay on each card, so the index still reads. The WorkRow component needs a Card counterpart in the design system.</td></tr>
-        <tr><td>No shadows</td><td>The film needs one soft shadow to sit above the colour. Added as a single token, used only there. Keep it or drop it.</td></tr>
-        <tr><td>Project colours</td><td>One neutral dark (#161615) for every card and panel, in both themes, with a faint edge. The screens and films bring the colour. Labels at 16:1. They are identity, not accent, so Moss stays reserved for links and states.</td></tr>
-        <tr><td>Radius</td><td>Your call: cards at 16px, the film inside at 10px so the corners nest, the theme toggle as a full pill. Three new radius tokens. Controls and panels keep 4px and 6px.</td></tr>
-        <tr><td>No menu bar on Home</td><td>Your call, and I agree: it is one short scroll. The trade-off is no jump to Contact. If recruiters need it, add quiet Email, LinkedIn and Resume links under the intro.</td></tr>
-        <tr><td>Theme default</td><td>"Dark is the default" and "follows the system" conflict. The prototype follows the system until a visitor picks. Confirm which you want.</td></tr>
-        <tr><td>Button press</td><td>The Button spec says nudge 1px down. Used the reference's 0.97 scale. Pick one.</td></tr>
-        <tr><td>Hover timing</td><td>README says 200ms, brief says 150ms. Used 150ms, and 200ms for the preview crossfade.</td></tr>
-        <tr><td>Hero line on phones</td><td>At H2 it runs eight lines on a phone. It drops to H3 below 720px.</td></tr>
-        <tr><td>Name intro length</td><td>2s conflicts with "readable without waiting". Shortened to about 1.5s, and every other line is readable while it plays.</td></tr>
-      </tbody>
-    </table></div>
-  </section>
-
-  <section>
-    <h3>Next</h3>
-    <p>Confirm the hero direction and the conflicts above. Then I set up the Astro repo and start with build step 1: tokens, base styles and type.</p>
-  </section>
-</aside>
 
 <script>
 (() => {
@@ -1503,9 +1390,8 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.key === 'Escape') { if (rv.classList.contains('open')) { closeRv(); return; } if (current.type !== 'home') { e.preventDefault(); back(); } return; }
+  if (e.key === 'Escape') { if (current.type !== 'home') { e.preventDefault(); back(); } return; }
   nameEl.classList.add('intro-skip');
-  if (rv.classList.contains('open')) return;
   const p = OPEN.find(x => x.key === e.key); if (!p) return;
   if (current.type === 'home') location.hash = 'work-' + p.slug;
   else if (current.type === 'project') swap(p);
@@ -1539,11 +1425,5 @@ if (clockEl) {
   tick();
 }
 
-/* ---------- review layer ---------- */
-const rv = $('#rv'), rvOpen = $('#rv-open');
-function openRv(){ rv.classList.add('open'); rvOpen.setAttribute('aria-expanded', 'true'); rv.focus({ preventScroll:true }); }
-function closeRv(){ rv.classList.remove('open'); rvOpen.setAttribute('aria-expanded', 'false'); rvOpen.focus({ preventScroll:true }); }
-rvOpen.addEventListener('click', () => rv.classList.contains('open') ? closeRv() : openRv());
-$('#rv-close').addEventListener('click', closeRv);
 })();
 </script>
