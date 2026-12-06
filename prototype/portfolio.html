@@ -237,7 +237,8 @@ main[tabindex="-1"]:focus{ outline:none; }
    measure, both centred on the page */
 #view-home .hero .grid, #view-home #contact .grid{ display:block; }
 #view-home .hero-main, #view-home .contact-main, #view-home .sec-head, #view-home .foot{ max-width:600px; margin-inline:auto; }
-#view-home .cards{ max-width:960px; margin-inline:auto; }
+/* selected work: one case per row on the text grid, so the page reads as a single column top to bottom */
+#view-home .cards{ max-width:600px; margin-inline:auto; grid-template-columns:1fr; row-gap:var(--s12); }
 .sec-head .label{ display:inline-flex; align-items:center; gap:var(--s2); }
 .sec-head .label .dot{ width:6px; height:6px; border-radius:var(--r-full); background:var(--accent); flex-shrink:0; }
 /* a project still in the making: an empty frame that simply says so, in heading type, muted.
