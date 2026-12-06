@@ -12,7 +12,6 @@ import { site, home, inline } from '../lib/content';
             <p class="role">{site.role}</p>
           </div>
           <p class="soft">{home.heroLine}</p>
-          <p class="soft" set:html={inline(home.proofLine)} />
           <p class="soft" set:html={inline(home.outsideLine)} />
         </div>
       </div>

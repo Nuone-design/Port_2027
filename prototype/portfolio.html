@@ -217,6 +217,14 @@ main[tabindex="-1"]:focus{ outline:none; }
 .sec{ padding-bottom:var(--s16); }
 .sec-head{ display:flex; justify-content:space-between; align-items:baseline; gap:var(--s4); padding-top:var(--s4); margin-bottom:var(--s8); }
 @media (max-width:720px){ .sec, .hero{ padding-bottom:var(--s12); } }
+/* the work grid gets more air than the text sections around it, so the bio and the contact read apart from the cards */
+.hero, #projects{ padding-bottom:var(--s24); }
+@media (max-width:720px){ .hero, #projects{ padding-bottom:var(--s16); } }
+/* the home page on the case-study grid: the words and the footer in the 600 reading column, the work at the 960 wide
+   measure, both centred on the page */
+#view-home .hero .grid, #view-home #contact .grid{ display:block; }
+#view-home .hero-main, #view-home .contact-main, #view-home .sec-head, #view-home .foot{ max-width:600px; margin-inline:auto; }
+#view-home .cards{ max-width:960px; margin-inline:auto; }
 .sec-head .label{ display:inline-flex; align-items:center; gap:var(--s2); }
 .sec-head .label .dot{ width:6px; height:6px; border-radius:var(--r-full); background:var(--accent); flex-shrink:0; }
 /* a project still in the making: an empty frame that simply says so, in heading type, muted.
@@ -229,8 +237,12 @@ main[tabindex="-1"]:focus{ outline:none; }
 .card-media:has(.soon-over){ background:var(--pc); }
 .card-media:has(.soon-over) .art img{ opacity:var(--soon-fade, .42); filter:saturate(.7) blur(var(--soon-blur, 0px));
   transform:scale(calc(1 + var(--soon-blur, 0px) / 60px)); }
-.soon-over{ position:absolute; inset:0; z-index:2; display:grid; place-items:center; pointer-events:none; }
-.soon-over .soon-text{ color:color-mix(in srgb, var(--paper) 62%, transparent); }
+/* work in progress: a small frosted pill in the thumbnail's top-left, in the section label's voice */
+.soon-over{ position:absolute; inset:0; z-index:2; padding:var(--s4); pointer-events:none; }
+.soon-pill{ display:inline-flex; align-items:center; gap:var(--s2); height:24px; padding:0 10px; border-radius:var(--r-full);
+  color:var(--text); background:color-mix(in srgb, var(--bg) 70%, transparent); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px);
+  box-shadow:0 0 0 1px color-mix(in srgb, var(--hairline) 80%, transparent); }
+.soon-pill .dot{ width:6px; height:6px; border-radius:var(--r-full); background:var(--accent); flex-shrink:0; }
 .card.playing .card-media .art.soon{ animation:none; }
 @media (hover:none){ .kbd-hint{ display:none; } }
 
@@ -262,6 +274,8 @@ main[tabindex="-1"]:focus{ outline:none; }
    leaves a sliver below it, filled with the screen's own bottom edge (--shot-bg) so it can't be seen */
 .media.shot{ background:var(--shot-bg, var(--surface)); }
 .media.shot img{ display:block; width:100%; height:auto; }
+/* a still shown whole and centred in the frame, like the films; the strips take the still's own paper */
+.media.shot.fit img{ height:100%; object-fit:contain; }
 /* a film sits whole inside the shared frame; the frame takes the film's own canvas colour, so there is no seam */
 .media.clip video{ display:block; width:100%; height:100%; object-fit:contain; background:var(--shot-bg); }
 .media .tag{ position:absolute; left:var(--s3); bottom:var(--s3); z-index:2; }
@@ -482,6 +496,11 @@ img.fade-right{ -webkit-mask-image:linear-gradient(to right, #000 82%, transpare
 }
 .ch-text{ display:flex; flex-direction:column; gap:var(--s2); margin-top:var(--rd-near); }
 .chapter.no-media .ch-text{ margin-top:0; }
+/* text that introduces its film: the words first, then the film one even step below, the same gap as everywhere else */
+.ch-textfirst > .ch-text{ margin-top:0; }
+.ch-textfirst > .media{ margin-top:var(--rd-near); }
+/* a stack: frames of one section, one under another at the tight group gap */
+.ch-wide > .media + .media{ margin-top:var(--rd-group); }
 .ch-label{ display:flex; align-items:center; gap:var(--s2); }
 .ch-heading{ font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); font-weight:500; }
 /* section number: a small mono figure in the accent, set just ahead of the heading */
@@ -515,9 +534,7 @@ img.fade-right{ -webkit-mask-image:linear-gradient(to right, #000 82%, transpare
 .ch-points li::before{ content:''; width:4px; height:4px; margin-top:10px; border-radius:var(--r-full); background:var(--text-muted); }
 /* a result's figure is lit in full white, as in the header's outcome line, the rest stays soft */
 .ch-points .n{ color:var(--text); font-weight:500; }
-/* the case study's last word: its own block under a dashed rule, a small label, then the two principles
-   as one line in heading type */
-.ch-closing{ display:flex; flex-direction:column; gap:var(--s3); margin-top:calc(var(--rd-step) - var(--s2)); padding-top:var(--s8); border-top:1px dashed var(--hairline); }
+/* the case study's last word: section 06 like the rest, the two principles in body type */
 /* not shown here: a quiet panel as wide as the pictures, the last object on the page. The heading and the
    invitation hold the left, the left-out parts are listed on the right, each named and said in one line */
 .p-more{ width:var(--wide); max-width:none; margin-inline:calc((100% - var(--wide)) / 2); margin-top:var(--rd-far);
@@ -545,7 +562,6 @@ img.fade-right{ -webkit-mask-image:linear-gradient(to right, #000 82%, transpare
   .p-more{ grid-template-columns:minmax(0,1fr); grid-template-areas:'head' 'list' 'end'; grid-template-rows:auto; padding:var(--s6); }
   .pm-list{ margin-top:var(--s8); }
 }
-.ch-text .ch-closing p{ font-size:var(--fs-h3); line-height:var(--lh-h3); letter-spacing:var(--ls-h3); font-weight:500; color:var(--text); }
 .ch-quote{ font-size:var(--fs-h3); line-height:var(--lh-h3); letter-spacing:var(--ls-h3); font-weight:500; text-wrap:balance; }
 .ph-center{ position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--s2); text-align:center; padding:var(--s6); }
 
@@ -674,9 +690,8 @@ img.fade-right{ -webkit-mask-image:linear-gradient(to right, #000 82%, transpare
         <h1 class="name intro" id="name" aria-label="Nuwan Withanage">Nuwan Withanage</h1>
         <p class="role reveal" style="--d:1">Staff product designer</p>
       </div>
-      <p class="hero-line reveal" style="--d:2">I’m a staff product designer with 10+ years in B2B, enterprise and SaaS products where I’ve helped teams decide what’s worth building before they build it.</p>
-      <p class="proof body reveal" style="--d:3">I work on large scopes where the interface, the workflow and the business model connect. That’s where design has the most leverage.</p>
-      <p class="proof body reveal" style="--d:4">Outside work I host the <a class="link-quiet" href="https://thenuwan.substack.com/" target="_blank" rel="noopener">Designing Up</a> podcast about design leadership and mentor designers on ADPList.</p>
+      <p class="hero-line reveal" style="--d:2">I design large B2B and enterprise products where the interface, the workflow and the business model connect. For 10+ years I’ve helped teams decide what’s worth building before they build it.</p>
+      <p class="proof body reveal" style="--d:3">Outside work I host the <a class="link-quiet" href="https://thenuwan.substack.com/" target="_blank" rel="noopener">Designing Up</a> podcast about design leadership and mentor designers on ADPList.</p>
     </div></div>
   </section>
 
@@ -873,7 +888,7 @@ const store = { get(k){ try{ return localStorage.getItem(k); }catch(e){ return n
 
 /* ---------- schematic placeholders ---------- */
 const ART = {
-  soon: `<div class="soon"><span class="soon-text">Coming soon</span></div>`,
+  soon: `<div class="soon"></div>`,
   ds: `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <rect class="sk-t" x="32" y="32" width="64" height="20" rx="3"/><rect class="sk-o" x="104" y="32" width="56" height="20" rx="3"/><rect class="sk-d" x="168" y="32" width="48" height="20" rx="3"/>
     <rect class="sk-o sk-bg" x="32" y="70" width="132" height="200" rx="4"/>
@@ -928,20 +943,33 @@ const PH = (what) => `<div class="ph-center"><span class="label">${what}</span><
 /* ---------- content (moves to markdown files in the Astro build) ---------- */
 const T = (s) => ({ text:s, state:'todo' }), D = (s) => ({ text:s, state:'draft' }), F = (s) => ({ text:s, state:'final' });
 const P = [
-  { slug:'design-system', n:'01', title:'Design system', cat:'Systems', status:'Shipped', art:'ds', key:'1', pc:'--p-ds',
-    /* a 4:3 film shown whole inside the 16:10 frame; the side strips take the film's own background */
-    video:{ src:'media/ds/header.mp4', poster:'media/ds/header-poster.jpg', w:1920, h:1440 }, mediaBg:'#f7f7f7',
+  { slug:'design-system', n:'01', title:'Design system for demos', cat:'Systems', status:'Shipped', art:'ds', key:'1', pc:'--p-ds',
+    /* the cover loop: a 16:9 film shown whole in the card and hero frames; any strip around it takes the film's own warm paper */
+    video:{ src:'media/ds/cover-loop.mp4', poster:'media/ds/cover-loop-poster.jpg', w:1920, h:1080 }, mediaBg:'#f1ede5',
     context: D('Spryker\'s design system, rebuilt in five weeks.'),
-    cardLine: 'Rebuilt the entry point of every deal in five weeks', cardLineShort: 'The entry point of every deal',
+    headline: 'Fixing the first thing buyers see',
+    /* no separate business-case block: section 01 is a chapter of its own, so it can carry a film like the rest */
+    noCase: true,
+    outcome: [{ t:'Spryker' }, { t:'Design system' }, { t:'Lead product designer' }],
+    cardLine: 'Rebuilt the entry point of every deal in under 2 months', cardLineShort: 'The entry point of every deal',
     frames: [
-      { title:'Situation', media:PH('TODO · Image of the old system'), line:T('What was broken, and who it slowed down.') },
-      { title:'The bet', media:PH('TODO · The plan'), line:D('Rebuild the whole design system in five weeks.') },
-      { title:'Header', media:PH('Header film · 1920 × 1440 · supplied'), line:T('The decision the header film shows.') },
-      { title:'Product card', media:PH('Product card film · 1920 × 1440 · supplied'), line:D('The product card, from 13 elements down to 7.') },
-      { title:'How it was built', media:PH('TODO · Diagram: first process, where it broke, what changed'), line:D('The first process, where it broke, and what changed.') },
-      { title:'What changed', media:PH('TODO · Outcome'), line:T('The outcome, with its baseline and method.') },
+      { title:'The risk', textFirst:true, line:F('The risk'), body:['Every enterprise deal starts in our storefront demo shops. I noticed the legacy system behind them was hurting demos and RFI scores and I took it on.'],
+        shot:{ src:'media/ds/before@2x.jpg', w:1920, h:1080, fit:true, bg:'#f2efe8', alt:'Before: the old B2B demo shop, annotated. The header mixes three type treatments, Sale and New pull focus, icon labels sit at about 7 px. The product card has a category heavier than the product name, a View button with no context and uneven padding.' }, wide:true, natural:false },
+      { title:'Business case', textFirst:true, video:{ src:'media/ds/cart-film.mp4', poster:'media/ds/cart-film-poster.jpg', w:1920, h:1080, bg:'#efebe3', alt:'A cart line for brake pads, switched between states from a component panel.' }, line:F('Business case'), body:['I validated the problem with partner feedback and RFI data. Then I framed it as deal risk, not a design cleanup. That got buy-in to fix it with a small team and a tight deadline.'], wide:true, natural:false },
+      { title:'The build', textFirst:true, video:{ src:'media/ds/card-graph.mp4', poster:'media/ds/card-graph-poster.jpg', at:10.1, w:1920, h:1080, bg:'#f2eee6', alt:'The product card component set: its defaults, the design system parts it is built from, and its states.' }, line:F('The build'), body:['One frontend engineer and I replaced the legacy system in under two months. I designed in Figma and built a pipeline with Claude Code that turned those designs into production code.'], wide:true, natural:false },
+      { title:'What went wrong first', textFirst:true, shot:{ src:'media/ds/mobile@2x.jpg', w:1920, h:1080, fit:true, bg:'#f2efe8', alt:'The rebuilt demo shop on three phones: the menu, featured products with the new product card, and a product page.' }, line:F('What went wrong first'), body:['Early output was slop. The agent ignored colour tokens and used the wrong fonts. I stopped prompting harder and fixed the process: sketch first, hand-build the key pieces, use real references, write 10 custom skills. Quality came from the setup, not the model.'], wide:true, natural:false },
+      { title:'The impact', line:F('The impact'), points:[{ n:'~40%', t:'less front-end effort on new demo features, thanks to consistent components.' }, 'UX moved from an RFI weakness to a strength.', '“Demos look outdated” feedback stopped.', 'Customer and partner developers adopted our Storybook to build on the system.'], wide:true, natural:false },
+      { title:'Learnings', line:F('Learnings'), body:['The first impression is the last priority, until it costs a deal.'] },
     ],
-    quote: { text:'The demo shop already implemented features we would have done on our own.', by:'Frontend developer, enterprise customer' } },
+    more:{ heading:'There’s more behind this page',
+      lead:'I kept this page short so it’s quick to read. These parts are better shown in person.',
+      items:[
+        { t:'Constraints', d:'The limits on team, time and scope, and the trade-offs they forced.' },
+        { t:'Partner insights and RFI data', d:'What solution engineers and partners told us about demos, and the RFI scores that framed it as deal risk.' },
+        { t:'The AI pipeline', d:'How the Figma to production setup works, including the 10 custom skills.' },
+        { t:'How we measured it', d:'The method behind the impact numbers.' },
+      ],
+      end:'Happy to walk you through any of it.' } },
   { slug:'sales-room', n:'02', title:'Digital sales room', cat:'Judgment', status:'Discovery and validation', art:'dsr', key:'2', pc:'--p-dsr',
     img:'media/dsr/03-room.jpg', imgSize:[1440, 1477],
     /* the screens' own bottom edge (sampled): a white sidebar 71px of 1440 wide, its 1px border, then the page grey.
@@ -976,7 +1004,7 @@ const P = [
         wide:true, natural:false,
         shot:{ src:'media/dsr/proposal-wide@2x.jpg', w:1920, h:1650, alt:'The final proposal for 120 trucks: line items and the €15,582,000 total, signature boxes, and a side panel with the signing order, the message to Anna and delivery reminders.' } },
       { title:'The impact', state:'final', heading:'The impact',
-        points:[{ n:'8 months', t:'of roadmap redirected to foundational capabilities.' }, { n:'~€2M', t:'avoided in R&D.' }, 'Self-service improvements shipped and performed well.'],
+        points:[{ n:'8 months', t:'of roadmap redirected to foundational capabilities.' }, { n:'~€2M', t:'avoided in R&D.' }, 'Focus was redirected to self-service capabilities thanks to the discovery findings.'],
         closing:['Interest is not readiness.', 'Enthusiasm is not adoption.'] },
     ],
     more:{ heading:'There’s more behind this page',
@@ -994,13 +1022,13 @@ const P = [
     imgAlt:'A runner in a cap mid-race, the street and crowd blurred by motion',
     soon:true,
     context: D('Built my own fitness organiser app for races.'),
-    cardLine: 'Built my own fitness organiser app for races', cardLineShort: 'My own fitness organiser app for races',
+    cardLine: 'Built with AI to solve my own race planning',
     frames: [ { title:'To confirm', media:PH('TODO · Confirm the fourth project'), line:T('Keep only if it changed how a team ships.') } ] },
   { slug:'checkout', n:'04', title:'Rethinking B2B checkout', cat:'Craft', status:'Coming soon', art:'soon', key:'4', closed:true, pc:'--p-co',
     /* an early concept, kept soft: faded and blurred so it reads as work in progress, not finished screens */
     img:'media/co/concept.jpg', imgSize:[1274, 919], photo:true, imgPos:'50% 0', soon:true, soonFade:.3, soonBlur:3,
     context: D('Research with internal teams, partners and customers, turned into a prototype.'),
-    cardLine: 'Challenging the status quo of the B2B',
+    cardLine: 'Challenging the status quo of the B2B checkout',
     frames: [
       { title:'Problem', media:PH('TODO · Image'), line:T('The problem, in one line.') },
       { title:'Research', media:PH('TODO · Research artifact'), line:D('Research with internal teams, partners and customers.') },
@@ -1127,7 +1155,7 @@ function returnVideos(){
 }
 $('#cards').innerHTML = P.map(p => `<${p.closed ? 'div class="card is-closed"' : `a class="card" href="#work-${p.slug}"`} data-slug="${p.slug}" style="${colours(p)}"${p.closed ? '' : ` aria-label="${p.n} ${esc(p.title)}. ${esc(p.cardLine)}"`}>
   <span class="card-bg" aria-hidden="true"></span>
-  <figure class="media card-media"${p.soon ? ` style="--soon-fade:${p.soonFade || .42};--soon-blur:${p.soonBlur || 0}px"` : ''}>${cover(p)}${p.soon ? '<div class="soon-over"><span class="soon-text">Coming soon</span></div>' : ''}</figure>
+  <figure class="media card-media"${p.soon ? ` style="--soon-fade:${p.soonFade || .42};--soon-blur:${p.soonBlur || 0}px"` : ''}>${cover(p)}${p.soon ? '<div class="soon-over"><span class="label soon-pill"><span class="dot" aria-hidden="true"></span>Showcase in progress</span></div>' : ''}</figure>
   <span class="card-foot"><span class="card-title">${esc(p.title)}${p.closed ? '' : '<span class="go" aria-hidden="true">→</span>'}</span><span class="card-outcome">${p.cardLineShort ? `<span class="cl-long">${esc(p.cardLine)}</span><span class="cl-short">${esc(p.cardLineShort)}</span>` : esc(p.cardLine)}</span></span>
 </${p.closed ? 'div' : 'a'}>`).join('');
 const rows = $$('.card');
@@ -1181,12 +1209,12 @@ function renderProject(p){
     title:f.title, shot:f.shot, media:f.media,
     state:f.state || (f.line && f.line.state),
     heading:f.heading || (f.line && f.line.text), body:f.body || [], rows:f.rows, points:f.points, closing:f.closing,
-    layout:f.layout, wide:f.wide, natural:f.natural, loop:f.loop, details:f.details, detailsHalf:f.detailsHalf, pair:f.pair, video:f.video }));
+    layout:f.layout, textFirst:f.textFirst, stack:f.stack, wide:f.wide, natural:f.natural, loop:f.loop, details:f.details, detailsHalf:f.detailsHalf, pair:f.pair, video:f.video }));
   const tag = (s) => s === 'todo' ? '<span class="todo">TODO</span>' : s === 'draft' ? '<span class="todo draft">Draft</span>' : '';
   const figure = (c) => c.video
-    ? `<figure class="media shot clip" style="--shot-bg:${c.video.bg}"><video src="${c.video.src}" poster="${c.video.poster}" width="${c.video.w}" height="${c.video.h}" muted loop playsinline preload="metadata" aria-label="${esc(c.video.alt)}"></video></figure>`
+    ? `<figure class="media shot clip" style="--shot-bg:${c.video.bg}"><video src="${c.video.src}" poster="${c.video.poster}"${c.video.at ? ` data-at="${c.video.at}"` : ''} width="${c.video.w}" height="${c.video.h}" muted loop playsinline preload="metadata" aria-label="${esc(c.video.alt)}"></video></figure>`
     : c.shot
-    ? `<figure class="media shot${c.layout === 'side' || (c.wide && c.natural !== false) ? ' natural' : ''}${c.loop ? ' loop' : ''}"${p.shotBg ? ` style="--shot-bg:${p.shotBg}"` : ''}><img src="${c.shot.src}" width="${c.shot.w}" height="${c.shot.h}" alt="${esc(c.shot.alt)}" loading="lazy" decoding="async"></figure>`
+    ? `<figure class="media shot${c.layout === 'side' || (c.wide && c.natural !== false) ? ' natural' : ''}${c.loop ? ' loop' : ''}${c.shot.fit ? ' fit' : ''}"${c.shot.bg || p.shotBg ? ` style="--shot-bg:${c.shot.bg || p.shotBg}"` : ''}><img src="${c.shot.src}" width="${c.shot.w}" height="${c.shot.h}" alt="${esc(c.shot.alt)}" loading="lazy" decoding="async"></figure>`
     : c.media ? `<figure class="media">${c.media}</figure>` : '';
   /* close-ups under a wide screen: the details where the type and spacing show, near their real size */
   const detailsHtml = (ds, cls = '') => `
@@ -1206,15 +1234,20 @@ function renderProject(p){
           </ol>
         </div>`;
   const chapterHtml = chapters.map((c, k) => `
-      <section class="chapter${figure(c) || c.pair ? '' : ' no-media'}${c.layout === 'side' ? ' ch-side' : ''}${c.wide ? ' ch-wide' : ''}">
-        ${c.pair ? detailsHtml(c.pair, 'ch-pair') : ''}${figure(c)}${c.details ? detailsHtml(c.details, c.detailsHalf ? 'half' : '') : ''}
+      <section class="chapter${figure(c) || c.pair ? '' : ' no-media'}${c.layout === 'side' ? ' ch-side' : ''}${c.wide ? ' ch-wide' : ''}${c.textFirst ? ' ch-textfirst' : ''}">
+        ${c.textFirst ? '' : `${c.pair ? detailsHtml(c.pair, 'ch-pair') : ''}${figure(c)}${c.details ? detailsHtml(c.details, c.detailsHalf ? 'half' : '') : ''}`}
         <div class="ch-text">
-          <h2 class="ch-heading"><span class="ch-num">${String(k + 2).padStart(2, '0')}</span>${esc(c.heading)}${c.state === 'todo' ? ' ' + tag('todo') : ''}</h2>
+          <h2 class="ch-heading"><span class="ch-num">${String(k + (p.noCase ? 1 : 2)).padStart(2, '0')}</span>${esc(c.heading)}${c.state === 'todo' ? ' ' + tag('todo') : ''}</h2>
           ${c.body.map(t => `<p>${esc(t)}</p>`).join('')}
           ${c.points ? `<ul class="ch-points">${c.points.map(t => `<li>${typeof t === 'string' ? esc(t) : `<span><span class="n">${esc(t.n)}</span> ${esc(t.t)}</span>`}</li>`).join('')}</ul>` : ''}
-          ${c.closing ? `<div class="ch-closing"><span class="label">Learnings</span><p>${c.closing.map(t => `<span>${esc(t)}</span>`).join(' ')}</p></div>` : ''}
-        </div>${c.rows ? flipHtml(c.rows) : ''}
-      </section>`).join('');
+        </div>${c.textFirst ? figure(c) : ''}${c.stack ? c.stack.map(s => figure({ shot:s, wide:true, natural:false })).join('') : ''}${c.rows ? flipHtml(c.rows) : ''}
+      </section>${c.closing ? `
+      <section class="chapter no-media">
+        <div class="ch-text">
+          <h2 class="ch-heading"><span class="ch-num">${String(k + (p.noCase ? 2 : 3)).padStart(2, '0')}</span>Learnings</h2>
+          <p class="ch-lesson">${c.closing.map(t => `<span>${esc(t)}</span>`).join(' ')}</p>
+        </div>
+      </section>` : ''}`).join('');
   /* the invitation that closes a case study: what the full story holds, and a way to ask for it */
   const moreHtml = (m) => `
       <section class="p-more" aria-labelledby="more-h">
@@ -1253,7 +1286,7 @@ function renderProject(p){
         : p.video ? cover(p, true)
         : p.art === 'soon' ? cover(p, true) : `${cover(p, true)}<span class="todo tag">TODO · Lead film</span>`}</figure>${p.heroDetails ? detailsHtml(p.heroDetails, 'hero-details') : ''}
       <div class="col">
-      <section class="p-case" aria-labelledby="case-h"><h2 class="ch-heading" id="case-h"><span class="ch-num">01</span>The bet</h2><p>${line(p.businessCase || T('The business problem this project answered, in two or three lines.'))}</p></section>
+      ${p.noCase ? '' : `<section class="p-case" aria-labelledby="case-h"><h2 class="ch-heading" id="case-h"><span class="ch-num">01</span>${p.caseTitle || 'The bet'}</h2><p>${line(p.businessCase || T('The business problem this project answered, in two or three lines.'))}</p></section>`}
       ${chapterHtml}${quote}${p.more ? moreHtml(p.more) : ''}
       </div>
     </article>`;
@@ -1365,6 +1398,8 @@ function startShotLoops(){
 function startClips(){
   if (reduce.matches || !('IntersectionObserver' in window)) return;
   $$('#project-body .media.clip video').forEach(v => {
+    /* a film whose poster is a later, fuller frame starts there, so the poster and the first frame played match */
+    if (v.dataset.at) v.addEventListener('loadedmetadata', () => { v.currentTime = +v.dataset.at; }, { once:true });
     const watch = new IntersectionObserver(es => es[es.length - 1].isIntersecting ? v.play().catch(() => {}) : v.pause(), { threshold:.4 });
     watch.observe(v);
   });

@@ -13,7 +13,7 @@ export interface Site {
   city: string;
   timezone: string;
 }
-export interface Home { heroLine: string; proofLine: string; outsideLine: string }
+export interface Home { heroLine: string; outsideLine: string }
 
 export const site = parse(siteRaw) as Site;
 export const home = parse(homeRaw) as Home;
