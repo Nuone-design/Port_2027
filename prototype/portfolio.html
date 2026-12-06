@@ -378,6 +378,18 @@ main[tabindex="-1"]:focus{ outline:none; }
   .card:hover .card-media, .card:focus-visible .card-media{ transform:none; }
   .card-foot{ position:relative; left:auto; right:auto; bottom:auto; }
 }
+/* cards as frames, at every width: no coloured panel around the film. The film's frame is the card and the
+   title and line sit under it in the page's own colours, the same pattern as "In the works" at full scale.
+   Hover lifts the frame a touch and shows the arrow */
+.card{ aspect-ratio:auto; display:flex; flex-direction:column; gap:var(--s4); padding:0; overflow:visible; color:var(--text); }
+.card-bg{ display:none; }
+.card-media{ position:relative; left:auto; top:auto; width:100%; transform:none; box-shadow:inset 0 0 0 1px var(--hairline); }
+.card:hover .card-media, .card:focus-visible .card-media{ transform:translateY(-2px); }
+.card:has(.art-video):hover .card-media, .card:has(.art-video):focus-visible .card-media{ transform:translateY(-2px); }
+.card.is-closed:hover .card-media{ transform:none; }
+.card-foot{ position:relative; left:auto; right:auto; bottom:auto; color:var(--text); }
+.card-outcome{ color:var(--text-muted); }
+@media (hover:none){ .card:hover .card-media{ transform:none; } }
 .hint{ margin-top:var(--s6); }
 
 /* schematic placeholders: hairline drawings until films arrive */
@@ -798,6 +810,8 @@ img.fade-right{ -webkit-mask-image:linear-gradient(to right, #000 82%, transpare
 <script>
 (() => {
 const root = document.documentElement;
+/* the home page's title is whatever the document ships with, so returning home never shows an older name */
+const HOME_TITLE = document.title;
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
@@ -1346,7 +1360,7 @@ function show(v){
   returnVideos();  /* after the home page is shown, so the film can ease back to its card size */
   if (v.type !== 'project' && heroLoop) { heroLoop.cancel(); heroLoop = null; }
   if (v.type === 'project') renderProject(v.p);
-  else document.title = v.type === 'about' ? 'About · Nuwan Withanage' : 'Nuwan Withanage Portfolio';
+  else document.title = v.type === 'about' ? 'About · Nuwan Withanage' : HOME_TITLE;
   rows.forEach(r => r.classList.toggle('is-selected', v.type === 'home' && current.type === 'project' && r.dataset.slug === current.p.slug));
   rows.forEach(r => r.toggleAttribute('aria-current', r.classList.contains('is-selected')));
 }
