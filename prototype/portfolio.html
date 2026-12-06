@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Nuwan Withanage Portfolio</title>
+<title>Nuwan Withanage · Staff product designer · AI · SaaS B2B</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Staff product designer for B2B and enterprise products. Case studies on design systems and product discovery.">
@@ -257,7 +257,27 @@ main[tabindex="-1"]:focus{ outline:none; }
   box-shadow:0 0 0 1px color-mix(in srgb, var(--hairline) 80%, transparent); }
 .soon-pill .dot{ width:6px; height:6px; border-radius:var(--r-full); background:var(--accent); flex-shrink:0; }
 .card.playing .card-media .art.soon{ animation:none; }
-@media (hover:none){ .kbd-hint{ display:none; } }
+/* in the works: unfinished projects sit on the text grid at half the cards' scale, two frames side by side.
+   The picture is softened (faded, a touch desaturated, the concept blurred) so it reads as a glimpse, not a showcase.
+   On phones each becomes a row: a small frame on the left, the words beside it */
+#view-home #wip .sec-head, #view-home .wip{ max-width:600px; margin-inline:auto; }
+.sec-head .label .dot-wip{ background:transparent; box-shadow:inset 0 0 0 1.5px var(--accent); }
+.wip{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:var(--s6); }
+.wip-item{ display:flex; flex-direction:column; gap:var(--s3); min-width:0; }
+.wip-frame{ position:relative; margin:0; aspect-ratio:16 / 10; border-radius:var(--r-media); overflow:hidden; background:var(--pc);
+  box-shadow:inset 0 0 0 1px color-mix(in srgb, var(--pi) 10%, transparent); }
+.wip-frame img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  opacity:var(--soon-fade, .5); filter:saturate(.7) blur(var(--soon-blur, 0px)); transform:scale(calc(1 + var(--soon-blur, 0px) / 60px)); }
+.wip-text{ display:flex; flex-direction:column; gap:2px; font-size:var(--fs-body-sm); line-height:var(--lh-body-sm); }
+.wip-title{ color:var(--text); font-weight:500; }
+.wip-line{ color:var(--text-muted); }
+@media (max-width:720px){
+  .wip{ grid-template-columns:1fr; gap:var(--s4); }
+  .wip-item{ flex-direction:row; align-items:center; gap:var(--s4); }
+  .wip-frame{ flex:0 0 96px; }
+}
+/* the keyboard hint only makes sense with a keyboard: hidden on touch devices and on phone widths */
+@media (hover:none), (max-width:720px){ .sec-head .kbd-hint{ display:none; } }
 
 .media{ position:relative; overflow:hidden; aspect-ratio:4 / 3; max-width:100%; border-radius:var(--r-md); background:var(--surface); box-shadow:inset 0 0 0 1px var(--hairline); }
 .media > .art{ position:absolute; inset:0; opacity:0; transition:opacity var(--dur-preview) var(--ease), transform var(--dur-reveal) var(--ease); }
@@ -680,6 +700,11 @@ img.fade-right{ -webkit-mask-image:linear-gradient(to right, #000 82%, transpare
     <div class="cards" id="cards"></div>
   </section>
 
+  <section class="sec wrap" id="wip" aria-labelledby="wip-h">
+    <div class="sec-head"><h2 class="label" id="wip-h"><span class="dot dot-wip" aria-hidden="true"></span>In the works</h2></div>
+    <div class="wip" id="wip-list"></div>
+  </section>
+
   <section class="sec wrap" id="contact" aria-labelledby="contact-h">
     <div class="sec-head"><h2 class="label"><span class="dot" aria-hidden="true"></span>Contact</h2></div>
     <div class="grid"><div class="contact-main">
@@ -919,7 +944,7 @@ const P = [
     frames: [ { title:'To confirm', media:PH('TODO · Confirm the fourth project'), line:T('Keep only if it changed how a team ships.') } ] },
   { slug:'checkout', n:'04', title:'Rethinking B2B checkout', cat:'Craft', status:'Coming soon', art:'soon', key:'4', closed:true, pc:'--p-co',
     /* an early concept, kept soft: faded and blurred so it reads as work in progress, not finished screens */
-    img:'media/co/concept.jpg', imgSize:[1274, 919], photo:true, imgPos:'50% 0', soon:true, soonFade:.3, soonBlur:3,
+    img:'media/co/concept.jpg', imgSize:[1274, 919], photo:true, imgPos:'50% 0', soon:true, soonFade:.55, soonBlur:1.5,
     context: D('Research with internal teams, partners and customers, turned into a prototype.'),
     cardLine: 'Challenging the status quo of the B2B checkout',
     frames: [
@@ -1046,7 +1071,11 @@ function returnVideos(){
     if (home && v.parentElement !== home) { home.appendChild(v); settleFrom(v, 'none', 'var(--dur-close)'); }
   });
 }
-$('#cards').innerHTML = P.map(p => `<${p.closed ? 'div class="card is-closed"' : `a class="card" href="#work-${p.slug}"`} data-slug="${p.slug}" style="${colours(p)}"${p.closed ? '' : ` aria-label="${p.n} ${esc(p.title)}. ${esc(p.cardLine)}"`}>
+$('#wip-list').innerHTML = P.filter(p => p.soon).map(p => `<div class="wip-item" style="${colours(p)}">
+  <figure class="wip-frame" style="--soon-fade:${p.soonFade || .5};--soon-blur:${p.soonBlur || 0}px"><img src="${p.img}" alt="${esc(p.imgAlt || '')}" loading="lazy" style="object-position:${p.imgPos || '50% 50%'}"></figure>
+  <p class="wip-text"><span class="wip-title">${esc(p.title)}</span><span class="wip-line">${esc(p.cardLine)}</span></p>
+</div>`).join('');
+$('#cards').innerHTML = P.filter(p => !p.soon).map(p => `<${p.closed ? 'div class="card is-closed"' : `a class="card" href="#work-${p.slug}"`} data-slug="${p.slug}" style="${colours(p)}"${p.closed ? '' : ` aria-label="${p.n} ${esc(p.title)}. ${esc(p.cardLine)}"`}>
   <span class="card-bg" aria-hidden="true"></span>
   <figure class="media card-media"${p.soon ? ` style="--soon-fade:${p.soonFade || .42};--soon-blur:${p.soonBlur || 0}px"` : ''}>${cover(p)}${p.soon ? '<div class="soon-over"><span class="label soon-pill"><span class="dot" aria-hidden="true"></span>Showcase in progress</span></div>' : ''}</figure>
   <span class="card-foot"><span class="card-title">${esc(p.title)}${p.closed ? '' : '<span class="go" aria-hidden="true">→</span>'}</span><span class="card-outcome">${p.cardLineShort ? `<span class="cl-long">${esc(p.cardLine)}</span><span class="cl-short">${esc(p.cardLineShort)}</span>` : esc(p.cardLine)}</span></span>
